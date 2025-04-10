@@ -12,6 +12,20 @@ class Client extends Model
     use HasFactory;
 
     /**
+     * The name of the table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = 'clients';
+
+    /**
+     * The primary key associated with the table.
+     *
+     * @var string
+     */
+    protected $primaryKey = 'id_client';
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
