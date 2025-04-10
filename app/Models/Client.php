@@ -41,7 +41,7 @@ class Client extends Model
         'nom_rue_client',
         'email_client',
         'date_naissance_client',
-        'id_user',
+        'user_id',
     ];
 
     /**
