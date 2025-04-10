@@ -16,7 +16,7 @@ return new class extends Migration
             $table->id('id_retrait');
             $table->date('date_retrait');
             $table->unsignedInteger('kilometrage');
-            $table->string('niveau_essence');
+            $table->enum('niveau_essence' , ['Faible', 'Moyen', 'Plein']);
             $table->string('etat_exterieur');
             $table->string('etat_interieur');
             $table->string('commentaire');
