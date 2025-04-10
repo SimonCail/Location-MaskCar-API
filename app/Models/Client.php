@@ -55,5 +55,12 @@ class Client extends Model
         return $this->hasMany(Permis::class, 'id_client');
     }
 
+    /**
+     * Get the factures associated with the client.
+     */
+    public function factures(): HasMany
+    {
+        return $this->hasMany(Facture::class, 'id_client');
+    }
 
 }
