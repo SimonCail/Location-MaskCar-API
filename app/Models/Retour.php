@@ -20,4 +20,17 @@ class Retour extends Model
 
     protected $table = 'retours';
     protected $primaryKey = 'id_retour';
+
+    public function voiture()
+    {
+        return $this->belongsTo(Voiture::class, 'id_voiture');
+    }
+    public function location()
+    {
+        return $this->belongsTo(Location::class, 'id_location');
+    }
+    public function client()
+    {
+        return $this->belongsTo(Client::class, 'id_client');
+    }
 }

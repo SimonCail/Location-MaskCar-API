@@ -29,4 +29,16 @@ class Voiture extends Model
     {
         return $this->belongsTo(Categorie::class, 'id_categorie');
     }
+
+    public function retours()
+    {
+        return $this->hasMany(Retour::class, 'id_voiture');
+    }
+
+    public function locations()
+    {
+        return $this->hasMany(Location::class, 'id_voiture');
+    }
+
+
 }
