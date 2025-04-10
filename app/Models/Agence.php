@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Agence extends Model
+{
+    protected $fillable = [
+        'nom_agence',
+        'code_postal_agence',
+        'nom_rue_agence',
+        'numero_rue_agence',
+        'ville_agence',
+        'note_agence',
+    ];
+
+    protected $table = 'agences';
+    protected $primaryKey = 'id_agence';
+}
