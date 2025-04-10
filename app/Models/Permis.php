@@ -18,13 +18,6 @@ class Permis extends Model
     protected $table = 'permis';
 
     /**
-     * La clé primaire associée à la table.
-     *
-     * @var string
-     */
-    protected $primaryKey = 'id_permis';
-
-    /**
      * Les attributs qui sont assignables en masse.
      *
      * @var array<int, string>

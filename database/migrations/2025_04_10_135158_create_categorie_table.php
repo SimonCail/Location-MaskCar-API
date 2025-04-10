@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('categorie', function (Blueprint $table) {
-            $table->id('id_categorie');
+            $table->id();
             $table->enum('type_categorie' , ['citadine', 'berline', 'suv', 'monospace', 'utilitaire', 'coupé', 'cabriolet', 'break', 'pick-up']);
             $table->string('description');
             $table->timestamps();

@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('options', function (Blueprint $table) {
-            $table->id('id_option');
+            $table->id();
             $table->string('nom_option');
             $table->decimal('montant_option', 10, 2);
             $table->timestamps();

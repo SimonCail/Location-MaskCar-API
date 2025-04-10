@@ -18,7 +18,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('locations', function (Blueprint $table) {
-            $table->id('id_location');
+            $table->id();
             $table->string('liste_location_location');
             $table->date('debut_location');
             $table->date('fin_location');

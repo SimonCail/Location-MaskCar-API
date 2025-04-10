@@ -14,7 +14,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('voitures', function (Blueprint $table) {
-            $table->id('id_voiture');
+            $table->id();
             $table->string('immatriculation')->unique();
             $table->string('marque');
             $table->string('modele');

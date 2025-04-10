@@ -17,12 +17,6 @@ class Option extends Model
      */
     protected $table = 'options';
 
-    /**
-     * La clé primaire associée à la table.
-     *
-     * @var string
-     */
-    protected $primaryKey = 'id_option';
 
     /**
      * Les attributs qui sont assignables en masse.

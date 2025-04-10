@@ -19,7 +19,6 @@ class Retrait extends Model
     ];
 
     protected $table = 'retraits';
-    protected $primaryKey = 'id_retrait';
 
     public function voiture()
     {

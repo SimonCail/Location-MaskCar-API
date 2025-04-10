@@ -18,13 +18,6 @@ class Avenant extends Model
     protected $table = 'avenants';
 
     /**
-     * La clé primaire associée à la table.
-     *
-     * @var string
-     */
-    protected $primaryKey = 'id_avenant';
-
-    /**
      * Les attributs qui sont assignables en masse.
      *
      * @var array<int, string>

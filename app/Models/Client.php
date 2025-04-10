@@ -18,12 +18,6 @@ class Client extends Model
      */
     protected $table = 'clients';
 
-    /**
-     * The primary key associated with the table.
-     *
-     * @var string
-     */
-    protected $primaryKey = 'id_client';
 
     /**
      * The attributes that are mass assignable.

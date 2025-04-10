@@ -17,12 +17,6 @@ class Location extends Model
      */
     protected $table = 'locations';
 
-    /**
-     * La clé primaire associée à la table.
-     *
-     * @var string
-     */
-    protected $primaryKey = 'id_location';
 
     /**
      * Les attributs qui sont assignables en masse.

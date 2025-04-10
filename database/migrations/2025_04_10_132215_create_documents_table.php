@@ -13,7 +13,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('documents', function (Blueprint $table) {
-            $table->id('id_document');
+            $table->id();
             $table->string('type_document');
             $table->string('lien_document_pdf');
             $table->foreignIdFor(Location::class)->constrained('locations', 'id_location');

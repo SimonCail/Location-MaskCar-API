@@ -17,12 +17,6 @@ class Document extends Model
      */
     protected $table = 'documents';
 
-    /**
-     * La clé primaire associée à la table.
-     *
-     * @var string
-     */
-    protected $primaryKey = 'id_document';
 
     /**
      * Les attributs qui sont assignables en masse.
