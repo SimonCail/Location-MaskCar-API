@@ -19,4 +19,14 @@ class Voiture extends Model
 
     protected $table = 'voitures';
     protected $primaryKey = 'id_voiture';
+
+    public function agence()
+    {
+        return $this->belongsTo(Agence::class, 'id_agence');
+    }
+
+    public function categorie()
+    {
+        return $this->belongsTo(Categorie::class, 'id_categorie');
+    }
 }
