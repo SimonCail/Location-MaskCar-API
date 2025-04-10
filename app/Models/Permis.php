@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Permis extends Model
+{
+    use HasFactory;
+
+    /**
+     * Le nom de la table associée au modèle.
+     *
+     * @var string
+     */
+    protected $table = 'permis';
+
+    /**
+     * La clé primaire associée à la table.
+     *
+     * @var string
+     */
+    protected $primaryKey = 'id_permis';
+
+    /**
+     * Les attributs qui sont assignables en masse.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'num_permis_client',
+        'date_permis_client',
+        'pays_permis_client',
+        'id_client',
+    ];
+
+    /**
+     * Les attributs qui doivent être convertis.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'date_permis_client' => 'date',
+    ];
+
+    /**
+     * Obtenir le client associé au permis.
+     */
+    public function client(): BelongsTo
+    {
+        return $this->belongsTo(Client::class, 'id_client');
+    }
+}
