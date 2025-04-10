@@ -77,4 +77,11 @@ class Client extends Model
         return $this->hasMany(Facture::class, 'id_client');
     }
 
+    /**
+     * Get the avis associated with the client.
+     */
+    public function avis(): HasMany
+    {
+        return $this->hasMany(Avis::class, 'id_client');
+    }
 }

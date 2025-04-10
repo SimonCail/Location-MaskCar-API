@@ -13,4 +13,9 @@ class Categorie extends Model
 
     protected $table = 'categories';
     protected $primaryKey = 'id_categorie';
+
+    public function voitures()
+    {
+        return $this->hasMany(Voiture::class, 'id_categorie');
+    }
 }
