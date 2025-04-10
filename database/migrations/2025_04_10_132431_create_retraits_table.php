@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\Location;
 use App\Models\User;
+use App\Models\Voiture;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

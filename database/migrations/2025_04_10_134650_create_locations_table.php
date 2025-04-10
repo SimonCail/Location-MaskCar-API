@@ -1,6 +1,11 @@
 <?php
 
+use App\Models\Avenant;
 use App\Models\Client;
+use App\Models\Garantie;
+use App\Models\Retour;
+use App\Models\Retrait;
+use App\Models\Voiture;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
