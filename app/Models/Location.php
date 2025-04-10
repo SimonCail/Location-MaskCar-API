@@ -100,4 +100,20 @@ class Location extends Model
     {
         return $this->belongsTo(Retrait::class, 'id_retrait');
     }
+
+    /**
+     * Obtenir le document associé à la location.
+     */
+    public function document(): BelongsTo
+    {
+        return $this->belongsTo(Document::class, 'id_location');
+    }
+
+    /**
+     * Obtenir l'option associée à la location.
+     */
+    public function option(): BelongsTo
+    {
+        return $this->belongsTo(Option::class, 'id_location');
+    }
 }
