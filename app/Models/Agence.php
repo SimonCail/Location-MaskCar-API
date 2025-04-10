@@ -16,7 +16,6 @@ class Agence extends Model
     ];
 
     protected $table = 'agences';
-    protected $primaryKey = 'id_agence';
 
     public function voitures()
     {

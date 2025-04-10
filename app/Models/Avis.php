@@ -14,7 +14,6 @@ class Avis extends Model
     ];
 
     protected $table = 'avis';
-    protected $primaryKey = 'id_avis';
 
     public function agence()
     {

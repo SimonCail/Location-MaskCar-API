@@ -15,7 +15,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('retraits', function (Blueprint $table) {
-            $table->id('id_retrait');
+            $table->id();
             $table->date('date_retrait');
             $table->unsignedInteger('kilometrage');
             $table->enum('niveau_essence' , ['Faible', 'Moyen', 'Plein']);

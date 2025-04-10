@@ -13,7 +13,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('factures', function (Blueprint $table) {
-            $table->id('id_facture');
+            $table->id();
             $table->string('nom_rue_facture');
             $table->string('num_rue_facture');
             $table->string('code_postal_facture');

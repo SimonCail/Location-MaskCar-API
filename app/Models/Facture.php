@@ -17,12 +17,6 @@ class Facture extends Model
      */
     protected $table = 'factures';
 
-    /**
-     * La clé primaire associée à la table.
-     *
-     * @var string
-     */
-    protected $primaryKey = 'id_facture';
 
     /**
      * Les attributs qui sont assignables en masse.
