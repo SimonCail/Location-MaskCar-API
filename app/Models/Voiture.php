@@ -12,7 +12,11 @@ class Voiture extends Model
         'modele',
         'kilometrage',
         'etat',
+        'image',
+        'id_agence',
+        'id_categorie',
     ];
 
-
+    protected $table = 'voitures';
+    protected $primaryKey = 'id_voiture';
 }
