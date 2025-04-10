@@ -19,7 +19,6 @@ return new class extends Migration
             $table->string('num_rue_agence');
             $table->string('ville_agence');
             $table->string('note');
-            $table->string('avis');
             $table->timestamps();
         });
     }
