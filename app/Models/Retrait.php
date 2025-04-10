@@ -17,4 +17,7 @@ class Retrait extends Model
         'id_location',
         'id_client',
     ];
+
+    protected $table = 'retraits';
+    protected $primaryKey = 'id_retrait';
 }
