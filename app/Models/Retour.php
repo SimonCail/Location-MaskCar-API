@@ -14,7 +14,7 @@ class Retour extends Model
         'etat_interieur',
         'commentaire',
         'id_voiture',
-        'id_garantie',
+        'id_location',
         'id_client',
     ];
 
