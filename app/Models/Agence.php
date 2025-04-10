@@ -17,4 +17,14 @@ class Agence extends Model
 
     protected $table = 'agences';
     protected $primaryKey = 'id_agence';
+
+    public function voitures()
+    {
+        return $this->hasMany(Voiture::class, 'id_agence');
+    }
+
+    public function avis()
+    {
+        return $this->hasMany(Avis::class, 'id_agence');
+    }
 }
