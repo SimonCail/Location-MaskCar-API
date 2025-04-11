@@ -16,7 +16,7 @@ return new class extends Migration
             $table->id();
             $table->string('type_document');
             $table->string('lien_document_pdf');
-            $table->foreignIdFor(Location::class)->constrained('locations', 'id_location');
+            $table->foreignIdFor(Location::class)->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }

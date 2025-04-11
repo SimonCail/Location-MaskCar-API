@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('code_postal_facture');
             $table->string('ville_facture');
             $table->string('pays_facture');
-            $table->foreignIdFor(Client::class)->constrained('clients' , 'id_client');
+            $table->foreignIdFor(Client::class)->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }
