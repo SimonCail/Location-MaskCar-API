@@ -1,0 +1,57 @@
+<?php
+
+use App\Http\Controllers\ClientController;
+use Illuminate\Support\Facades\Route;
+
+Route::controller(AuthController::class)->group(function () {
+    Route::post('login', 'login')->name('login');
+    Route::post('register', 'register')->name('register');
+    Route::post('logout', 'logout')->name('logout');
+});
+
+
+Route::prefix('clients')->middleware('auth:sanctum')->group(function () {
+    Route::get('/', [ClientController::class, 'index'])->name('clients.index');
+    Route::get('/{id}', [ClientController::class, 'show'])->name('clients.show');
+    Route::post('/', [ClientController::class, 'store'])->name('clients.store');
+    Route::put('/{id}', [ClientController::class, 'update'])->name('clients.update');
+    Route::put('/{id}/facturation', [ClientController::class, 'updateFacturation'])->name('clients.update.facturation');
+    Route::put('/{id}/conducteur', [ClientController::class, 'updateConducteur'])->name('clients.update.conducteur');
+});
+
+
+Route::prefix('agences')->middleware('auth:sanctum')->group(function () {
+    Route::get('/', [AgenceController::class, 'index'])->name('agences.index');
+});
+
+Route::prefix('voitures')->middleware('auth:sanctum')->group(function () {
+    Route::get('/', [VoitureController::class, 'index'])->name('voitures.index');
+    Route::get('/agence/{id}', [VoitureController::class, 'getByAgence'])->name('voitures.agence');
+});
+
+Route::prefix('reservations')->middleware('auth:sanctum')->group(function () {
+    Route::post('/', [ReservationController::class, 'store'])->name('reservations.store');
+    Route::get('/', [ReservationController::class, 'index'])->name('reservations.index');
+    Route::get('/client/{id}', [ReservationController::class, 'getByClient'])->name('reservations.client');
+    Route::get('/agence/{id}', [ReservationController::class, 'getByAgence'])->name('reservations.agence');
+    Route::get('/voiture/{id}', [ReservationController::class, 'getByVoiture'])->name('reservations.voiture');
+    Route::get('/{id}', [ReservationController::class, 'show'])->name('reservations.show');
+    Route::put('/{id}', [ReservationController::class, 'update'])->name('reservations.update');
+    Route::get('/annule/{id}', [ReservationController::class, 'cancel'])->name('reservations.cancel');
+    Route::post('/{id}/retrait', [ReservationController::class, 'retrait'])->name('reservations.retrait');
+    Route::post('/{id}/retour', [ReservationController::class, 'retour'])->name('reservations.retour');
+});
+
+Route::prefix('categories')->group(function () {
+    Route::get('/', [CategorieController::class, 'index']);
+});
+
+Route::prefix('options')->group(function () {
+    Route::get('/', [OptionController::class, 'index']);
+});
+
+Route::prefix('garanties')->group(function () {
+    Route::get('/', [GarantieController::class, 'index']);
+});
+
+
