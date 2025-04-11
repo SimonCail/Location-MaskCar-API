@@ -21,8 +21,8 @@ return new class extends Migration
             $table->unsignedInteger('kilometrage');
             $table->enum('etat', ['disponible', 'réservée', 'louée', 'en_reparation', 'en_maintenance']);
             $table->string('image')->nullable();
-            $table->foreignIdFor(Agence::class)->constrained('agences', 'id_agence');
-            $table->foreignIdFor(Categorie::class)->constrained('categories', 'id_categorie');
+            $table->foreignIdFor(Agence::class)->constrained();
+            $table->foreignIdFor(Categorie::class)->constrained();
             $table->timestamps();
         });
 

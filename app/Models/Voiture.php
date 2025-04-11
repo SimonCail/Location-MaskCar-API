@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Voiture extends Model
 {
+    use HasFactory;
+
     protected $fillable= [
         'immatriculation',
         'marque',
@@ -13,20 +16,20 @@ class Voiture extends Model
         'kilometrage',
         'etat',
         'image',
-        'id_agence',
-        'id_categorie',
+        'agence_id',
+        'categorie_id',
     ];
 
     protected $table = 'voitures';
 
     public function agence()
     {
-        return $this->belongsTo(Agence::class, 'id_agence');
+        return $this->belongsTo(Agence::class, 'agence_id');
     }
 
     public function categorie()
     {
-        return $this->belongsTo(Categorie::class, 'id_categorie');
+        return $this->belongsTo(Categorie::class, 'categorie_id');
     }
 
     public function retours()
