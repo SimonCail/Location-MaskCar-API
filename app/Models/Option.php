@@ -33,7 +33,7 @@ class Option extends Model
      */
     public function locations(): HasMany
     {
-        return $this->hasMany(Location::class, 'id_option');
+        return $this->hasMany(Location::class, 'option_id');
     }
 }
 

@@ -29,7 +29,7 @@ class Facture extends Model
         'code_postal_facture',
         'ville_facture',
         'pays_facture',
-        'id_client',
+        'client_id',
     ];
 
     /**
@@ -37,6 +37,6 @@ class Facture extends Model
      */
     public function client(): BelongsTo
     {
-        return $this->belongsTo(Client::class, 'id_client');
+        return $this->belongsTo(Client::class, 'client_id');
     }
 }

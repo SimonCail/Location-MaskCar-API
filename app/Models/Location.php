@@ -29,12 +29,12 @@ class Location extends Model
         'date_fin_location',
         'etat_location',
         'prix_location',
-        'id_client',
-        'id_voiture',
-        'id_garantie',
-        'id_avenant',
-        'id_retour',
-        'id_retrait',
+        'client_id',
+        'voiture_id',
+        'garantie_id',
+        'avenant_id',
+        'retour_id',
+        'retrait_id',
     ];
 
     /**
@@ -52,7 +52,7 @@ class Location extends Model
      */
     public function client(): BelongsTo
     {
-        return $this->belongsTo(Client::class, 'id_client');
+        return $this->belongsTo(Client::class, 'client_id');
     }
 
     /**
@@ -60,7 +60,7 @@ class Location extends Model
      */
     public function voiture(): BelongsTo
     {
-        return $this->belongsTo(Voiture::class, 'id_voiture');
+        return $this->belongsTo(Voiture::class, 'voiture_id');
     }
 
     /**
@@ -68,7 +68,7 @@ class Location extends Model
      */
     public function garantie(): BelongsTo
     {
-        return $this->belongsTo(Garantie::class, 'id_garantie');
+        return $this->belongsTo(Garantie::class, 'garantie_id');
     }
 
     /**
@@ -76,7 +76,7 @@ class Location extends Model
      */
     public function avenant(): BelongsTo
     {
-        return $this->belongsTo(Avenant::class, 'id_avenant');
+        return $this->belongsTo(Avenant::class, 'avenant_id');
     }
 
     /**
@@ -84,7 +84,7 @@ class Location extends Model
      */
     public function retour(): BelongsTo
     {
-        return $this->belongsTo(Retour::class, 'id_retour');
+        return $this->belongsTo(Retour::class, 'retour_id');
     }
 
     /**
@@ -92,7 +92,7 @@ class Location extends Model
      */
     public function retrait(): BelongsTo
     {
-        return $this->belongsTo(Retrait::class, 'id_retrait');
+        return $this->belongsTo(Retrait::class, 'retrait_id');
     }
 
     /**
@@ -100,7 +100,7 @@ class Location extends Model
      */
     public function document(): BelongsTo
     {
-        return $this->belongsTo(Document::class, 'id_location');
+        return $this->belongsTo(Document::class, 'document_id');
     }
 
     /**
@@ -108,6 +108,6 @@ class Location extends Model
      */
     public function option(): BelongsTo
     {
-        return $this->belongsTo(Option::class, 'id_location');
+        return $this->belongsTo(Option::class, 'option_id');
     }
 }

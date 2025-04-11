@@ -22,9 +22,9 @@ return new class extends Migration
             $table->string('etat_exterieur');
             $table->string('etat_interieur');
             $table->string('commentaire');
-            $table->foreignIdFor(Voiture::class)->constrained('voitures', 'id_voiture');
-            $table->foreignIdFor(Location::class)->constrained('locations', 'id_location');
-            $table->foreignIdFor(Client::class)->constrained('clients', 'id_client');
+            $table->foreignIdFor(Voiture::class)->constrained()->onDelete('cascade');
+            $table->foreignIdFor(Location::class)->constrained()->onDelete('cascade');
+            $table->foreignIdFor(Client::class)->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }

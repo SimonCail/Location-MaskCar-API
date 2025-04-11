@@ -24,12 +24,12 @@ return new class extends Migration
             $table->date('fin_location');
             $table->enum('etat_location', ['en cours', 'terminée']);
             $table->decimal('prix_location', 10, 2);
-            $table->foreignIdFor(Client::class)->constrained('clients', 'id_client');
-            $table->foreignIdFor(Voiture::class)->constrained('voitures', 'id_voiture');
-            $table->foreignIdFor(Garantie::class)->constrained('garanties', 'id_garantie');
-            $table->foreignIdFor(Avenant::class)->constrained('avenants', 'id_avenant');
-            $table->foreignIdFor(Retour::class)->constrained('retours', 'id_retour');
-            $table->foreignIdFor(Retrait::class)->constrained('retraits', 'id_retrait');
+            $table->foreignIdFor(Client::class)->constrained()->onDelete('cascade');
+            $table->foreignIdFor(Voiture::class)->constrained()->onDelete('cascade');
+            $table->foreignIdFor(Garantie::class)->constrained()->onDelete('cascade');
+            $table->foreignIdFor(Avenant::class)->constrained()->onDelete('cascade');
+            $table->foreignIdFor(Retour::class)->constrained()->onDelete('cascade');
+            $table->foreignIdFor(Retrait::class)->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }

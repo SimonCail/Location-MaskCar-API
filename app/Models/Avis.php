@@ -9,19 +9,19 @@ class Avis extends Model
     protected $fillable = [
         'contenu',
         'note',
-        'id_agence',
-        'id_client',
+        'agence_id',
+        'client_id',
     ];
 
     protected $table = 'avis';
 
     public function agence()
     {
-        return $this->belongsTo(Agence::class, 'id_agence');
+        return $this->belongsTo(Agence::class, 'agence_id');
     }
 
     public function client()
     {
-        return $this->belongsTo(Client::class, 'id_client');
+        return $this->belongsTo(Client::class, 'client_id');
     }
 }

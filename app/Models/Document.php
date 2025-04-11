@@ -26,7 +26,7 @@ class Document extends Model
     protected $fillable = [
         'type_document',
         'lien_document_pdf',
-        'id_location',
+        'location_id',
     ];
 
     /**
@@ -34,6 +34,6 @@ class Document extends Model
      */
     public function location(): BelongsTo
     {
-        return $this->belongsTo(Location::class, 'id_location');
+        return $this->belongsTo(Location::class, 'location_id');
     }
 }

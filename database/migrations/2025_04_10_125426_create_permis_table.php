@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('num_permis_client');
             $table->date('date_permis_client');
             $table->string('pays_permis_client');
-            $table->foreignIdFor(Client::class)->constrained('clients', 'id_client');
+            $table->foreignIdFor(Client::class)->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }
