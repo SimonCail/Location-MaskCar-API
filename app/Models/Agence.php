@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Agence extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'nom_agence',
+        'code_postal_agence',
+        'nom_rue_agence',
+        'numero_rue_agence',
+        'ville_agence',
+        'note_agence',
+    ];
+
+    protected $table = 'agences';
+
+    public function voitures()
+    {
+        return $this->hasMany(Voiture::class, 'id_agence');
+    }
+
+    public function avis()
+    {
+        return $this->hasMany(Avis::class, 'id_agence');
+    }
+}
