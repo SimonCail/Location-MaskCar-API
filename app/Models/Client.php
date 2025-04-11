@@ -52,7 +52,7 @@ class Client extends Model
      */
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'id_user');
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     /**
@@ -60,7 +60,7 @@ class Client extends Model
      */
     public function permis(): HasMany
     {
-        return $this->hasMany(Permis::class, 'id_client');
+        return $this->hasMany(Permis::class, 'client_id');
     }
 
     /**
@@ -76,6 +76,6 @@ class Client extends Model
      */
     public function avis(): HasMany
     {
-        return $this->hasMany(Avis::class, 'id_client');
+        return $this->hasMany(Avis::class, 'client_id');
     }
 }

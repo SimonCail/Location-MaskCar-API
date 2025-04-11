@@ -18,6 +18,6 @@ class Categorie extends Model
 
     public function voitures()
     {
-        return $this->hasMany(Voiture::class, 'id_categorie');
+        return $this->hasMany(Voiture::class, 'categorie_id');
     }
 }

@@ -26,7 +26,7 @@ class Permis extends Model
         'num_permis_client',
         'date_permis_client',
         'pays_permis_client',
-        'id_client',
+        'client_id',
     ];
 
     /**
@@ -43,6 +43,6 @@ class Permis extends Model
      */
     public function client(): BelongsTo
     {
-        return $this->belongsTo(Client::class, 'id_client');
+        return $this->belongsTo(Client::class, 'client_id');
     }
 }
