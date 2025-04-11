@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             AgenceSeeder::class,
             CategorieSeeder::class,
             GarantieSeeder::class,
+            OptionSeeder::class,
         ]);
     }
 }
