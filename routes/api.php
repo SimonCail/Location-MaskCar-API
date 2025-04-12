@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AgenceController;
 use App\Http\Controllers\Api\CategorieController;
+use App\Http\Controllers\Api\OptionController;
 use App\Http\Controllers\ClientController;
 use Illuminate\Support\Facades\Route;
 
