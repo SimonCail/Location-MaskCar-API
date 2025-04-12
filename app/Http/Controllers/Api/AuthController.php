@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
 use App\Http\Requests\ClientRequest;
-use App\Http\Requests\UserRequest;
 use App\Http\Resources\ClientResource;
+use App\Http\Resources\UserResource;
 use App\Models\Client;
 use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -16,7 +17,7 @@ use Illuminate\Support\Str;
 
 class AuthController extends BaseController
 {
-    public function register(ClientRequest $request){
+    public function register(ClientRequest $request) : JsonResponse{
         $validatedData = $request->validated();
 
         try {
@@ -52,5 +53,24 @@ class AuthController extends BaseController
         $success['client'] = new ClientResource($client);
 
         return $this->sendResponse($success, 'Personne register successfully.');
+    }
+
+    /**
+     * Handle the login request.
+     *
+     * @param Request $request The incoming request instance.
+     * @return JsonResponse The response containing the authentication token or error message.
+     */
+    public function login(Request $request): JsonResponse {
+        if (!Auth::attempt($request->only('email', 'password'))) {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised'], 401);
+        }
+
+        $user = Auth::user();
+        $success['user'] = new UserResource($user);
+        $success['token'] = $user->createToken('auth_token')->plainTextToken;
+        $success['token_type'] = 'Bearer';
+
+        return $this->sendResponse($success, 'User login successfully.');
     }
 }
