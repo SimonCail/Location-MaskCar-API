@@ -83,4 +83,17 @@ class AuthController extends BaseController
         auth()->user()->tokens()->delete();
         return $this->sendResponse([], 'Logged out successfully.');
     }
+
+    /**
+     * Get the authenticated user's information.
+     *
+     * @param Request $request The incoming request instance.
+     * @return JsonResponse The response containing the authenticated user's information.
+     */
+    public function refresh() {
+        $success['token'] = Auth::user()->createToken('auth_token')->plainTextToken;
+        $success['token_type'] = 'Bearer';
+        $success['user'] = Auth::user();
+        return $this->sendResponse($success, 'User token refresh information.');
+    }
 }
