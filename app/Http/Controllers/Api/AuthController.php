@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\ClientRequest;
 use App\Http\Requests\UserRequest;
 use App\Http\Resources\ClientResource;
-use App\Http\Resources\PersonneResource;
 use App\Models\Client;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -15,13 +14,13 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
-class AuthController extends Controller
+class AuthController extends BaseController
 {
     public function register(ClientRequest $request){
         $validatedData = $request->validated();
 
         try {
-            DB::Transaction(function () use ($validatedData, &$user, &$personne) {
+            DB::Transaction(function () use ($validatedData, &$user, &$client) {
                 $email = Str::of(strtolower($validatedData['prenom']) . '.' . strtolower($validatedData['nom']) . '@domain.fr')->ascii();
                 $rules = ['email' => 'unique:users,email'];
                 $input = ['email' => $email];
@@ -43,17 +42,15 @@ class AuthController extends Controller
                     'user_id' => $user->id,
                 ]);
             });
-        }catch (\Throwable $th){
+        }catch (\Exception $e){
             DB::rollBack();
-            return response()->json([
-                'message' => 'Erreur lors de l\'inscription',
-                'error' => $th->getMessage()
-            ], 500);
+            return $this->sendError('Error.', ['error' => $e->getMessage()], 422);
         }
 
         $success['token'] = $user->createToken('auth_token')->plainTextToken;
         $success['token_type'] = 'Bearer';
         $success['client'] = new ClientResource($client);
 
+        return $this->sendResponse($success, 'Personne register successfully.');
     }
 }
