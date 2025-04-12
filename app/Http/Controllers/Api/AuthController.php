@@ -73,4 +73,14 @@ class AuthController extends BaseController
 
         return $this->sendResponse($success, 'User login successfully.');
     }
+
+    /**
+     * Handle the logout request.
+     *
+     * @return JsonResponse The response confirming the user has been logged out.
+     */
+    public function logout(): JsonResponse {
+        auth()->user()->tokens()->delete();
+        return $this->sendResponse([], 'Logged out successfully.');
+    }
 }
