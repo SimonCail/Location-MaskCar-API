@@ -22,11 +22,11 @@ class Agence extends Model
 
     public function voitures()
     {
-        return $this->hasMany(Voiture::class, 'id_agence');
+        return $this->hasMany(Voiture::class, 'agence_id');
     }
 
     public function avis()
     {
-        return $this->hasMany(Avis::class, 'id_agence');
+        return $this->hasMany(Avis::class, 'agence_id');
     }
 }

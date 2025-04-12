@@ -33,6 +33,6 @@ class Avenant extends Model
      */
     public function locations(): HasMany
     {
-        return $this->hasMany(Location::class, 'id_avenant');
+        return $this->hasMany(Location::class, 'avenant_id');
     }
 }
