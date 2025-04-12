@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Requests\ClientRequest;
 use App\Http\Resources\ClientResource;
+use App\Http\Resources\PersonneResource;
 use App\Http\Resources\UserResource;
 use App\Models\Client;
 use App\Models\User;
@@ -72,6 +73,22 @@ class AuthController extends BaseController
         $success['token_type'] = 'Bearer';
 
         return $this->sendResponse($success, 'User login successfully.');
+    }
+
+    /**
+     * Get the authenticated user's information.
+     *
+     * @param Request $request The incoming request instance.
+     * @return JsonResponse The response containing the authenticated user's information.
+     */
+    public function me(Request $request): JsonResponse {
+        $client = $request->user()->client;
+        if ($client) {
+            $success['client'] = new ClientResource($client);
+            return $this->sendResponse($success, 'Client information.');
+        }
+        $success['user'] = new UserResource(Auth::user());
+        return $this->sendResponse($success, 'User information.');
     }
 
     /**
