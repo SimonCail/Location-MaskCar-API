@@ -19,7 +19,7 @@ return new class extends Migration
     {
         Schema::create('locations', function (Blueprint $table) {
             $table->id();
-            $table->string('liste_location_location');
+            $table->string('liste_location');
             $table->date('debut_location');
             $table->date('fin_location');
             $table->enum('etat_location', ['en cours', 'terminée']);

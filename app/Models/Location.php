@@ -24,7 +24,7 @@ class Location extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'liste_location_location',
+        'liste_location',
         'date_debut_location',
         'date_fin_location',
         'etat_location',
