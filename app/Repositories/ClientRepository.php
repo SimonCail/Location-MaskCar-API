@@ -63,7 +63,25 @@ class ClientRepository implements ClientRepositoryInterface
 
     public function addFacturation(int $clientId, array $data): void
     {
-        // TODO: Implement addFacturation() method.
+        try {
+            $client = $this->getClientById($clientId);
+
+            if (!$client) {
+                throw new \Exception('Client non trouvé', 404);
+            }
+
+            $client->factures()->create([
+                'nom_rue_facture' => $data['nom_rue_client'],
+                'code_postal_facture' => $data['code_postal_client'],
+                'ville_facture' => $data['ville_client'],
+                'pays_facture' => $data['pays_client'],
+                'num_rue_facture' => $data['num_rue_client'],
+                'client_id' => $client->id,
+            ]);
+
+        } catch (\Exception $e) {
+            throw new \Exception('Erreur lors de la création de la facturation: ' . $e->getMessage(), 500);
+        }
     }
 
     public function updateClient($id, array $data): Client
@@ -79,8 +97,4 @@ class ClientRepository implements ClientRepositoryInterface
         }
     }
 
-    public function deleteClient($id): void
-    {
-        // TODO: Implement deleteClient() method.
-    }
 }

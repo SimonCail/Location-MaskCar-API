@@ -78,10 +78,16 @@ class ClientController extends BaseController
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Ajoute une facturation à un client.
      */
-    public function destroy(Client $client)
-    {
-        //
+    public function storeFacturation(Request $request, int $id) : JsonResponse {
+        try {
+            $this->clientRepo->addFacturation($id, $request->all());
+        } catch (\Exception $e) {
+            return $this->sendError('Facturation not created', ['error' => $e->getMessage()], 500);
+        }
+
+        return $this->sendResponse([], 'Facturation created successfully');
     }
+
 }

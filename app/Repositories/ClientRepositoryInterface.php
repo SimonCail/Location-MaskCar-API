@@ -54,14 +54,4 @@ interface ClientRepositoryInterface
      * @return Client
      */
     public function updateClient($id, array $data) : Client;
-
-    /**
-     * Supprime un client.
-     *
-     * @param int $id
-     * @return void
-     */
-    public function deleteClient($id) : void;
-
-
 }
