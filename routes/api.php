@@ -14,7 +14,7 @@ Route::controller(AuthController::class)->group(function () {
     Route::post('register', 'register')->name('register');
     Route::post('logout', 'logout')->name('logout');
     Route::post('refresh', 'refresh')->name('refresh');
-    Route::post('me', 'me')->name('me');
+    Route::get('me', 'me')->name('me');
 });
 
 
