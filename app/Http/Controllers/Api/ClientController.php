@@ -4,9 +4,14 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ClientRequest;
+use App\Http\Resources\ClientResource;
+use App\Http\Resources\FactureResource;
+use App\Http\Resources\PermisResource;
 use App\Models\Client;
 use App\Repositories\ClientRepositoryInterface;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class ClientController extends BaseController
 {
@@ -21,64 +26,130 @@ class ClientController extends BaseController
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request): JsonResponse
     {
-        //
+        $collection = $this->clientRepo->getAllClients($request->only(['sort', 'order', 'nom', 'prenom', 'email', 'telephone', 'identification']));
+        $success = ['clients' => ClientResource::collection($collection)];
+        return $this->sendResponse($success, 'Clients retrieved successfully');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(ClientRequest $request)
+    public function store(ClientRequest $request) : JsonResponse
     {
-        $client = $this->clientRepo->createClient($request->validated());
-
-        if ($request->user()->cannot('create', Client::class)) {
-            return $this->sendError('Client not created', ['error' => 'You are not authorized to create this client'], 403);
+        try {
+            $client = $this->clientRepo->createClient($request->all());
+        }catch (\Exception $e) {
+            return $this->sendError('Client not created', ['error' => $e->getMessage()], 500);
         }
-
-        return response()->json($client, 201);
-
-
+        $success = ['client' => new ClientResource($client)];
+        return $this->sendResponse($success, 'Client created successfully');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Client $client)
+    public function show($id) : JsonResponse
     {
-        //
+        try {
+            $client = $this->clientRepo->getClientById($id);
+        } catch (\Exception $e) {
+            return $this->sendError($e->getMessage(), [], $e->getCode() ?: 404);
+        }
+
+        $data = ['client' => new ClientResource($client)];
+        return $this->sendResponse($data, 'Client retrieved successfully');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Client $client)
-    {
-        //
-    }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Client $client)
+    public function update(Request $request, int $id) : JsonResponse
     {
-        //
+        try {
+            $client = $this->clientRepo->updateClient($id, $request->all());
+        } catch (\Exception $e) {
+            return $this->sendError('Client not updated', ['error' => $e->getMessage()], 500);
+        }
+
+        $success = ['client' => new ClientResource($client)];
+        return $this->sendResponse($success, 'Client updated successfully');
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Ajoute une facturation à un client.
      */
-    public function destroy(Client $client)
-    {
-        //
+    public function storeFacturation(Request $request, int $id) : JsonResponse {
+        try {
+            $this->clientRepo->addFacturation($id, $request->all());
+        } catch (\Exception $e) {
+            return $this->sendError('Facturation not created', ['error' => $e->getMessage()], 500);
+        }
+        $client = $this->clientRepo->getClientById($id);
+        $facture = $client->factures()->latest()->first();
+        $success = ['facture' => new FactureResource($facture)];
+        return $this->sendResponse($success, 'Facturation created successfully');
     }
+
+    /**
+     * Ajoute un conducteur à un client.
+     *
+     * @param Request $request
+     * @param int $id
+     * @return JsonResponse
+     */
+    public function storeConducteur(Request $request, int $id) : JsonResponse {
+        try {
+            $this->clientRepo->addConducteur($id, $request->all());
+        } catch (\Exception $e) {
+            return $this->sendError('Conducteur not created', ['error' => $e->getMessage()], 500);
+        }
+        $client = $this->clientRepo->getClientById($id);
+        $conducteur = $client->permis()->latest()->first();
+        $success = ['conducteur' => new PermisResource($conducteur)];
+        return $this->sendResponse($success, 'Conducteur created successfully');
+    }
+
+    /**
+     * Met à jour une facturation d'un client.
+     *
+     * @param Request $request
+     * @param int $id
+     * @return JsonResponse
+     */
+    public function updateFacturation(Request $request, int $id) : JsonResponse {
+        try {
+            $this->clientRepo->updateFacturation($id, $request->all());
+        } catch (\Exception $e) {
+            return $this->sendError('Facturation not updated', ['error' => $e->getMessage()], 500);
+        }
+        $client = $this->clientRepo->getClientById($id);
+        $facture = $client->factures()->latest()->first();
+        $success = ['facture' => new FactureResource($facture)];
+        return $this->sendResponse($success, 'Facturation updated successfully');
+    }
+
+    /**
+     * Met à jour un conducteur d'un client.
+     *
+     * @param Request $request
+     * @param int $id
+     * @return JsonResponse
+     */
+    public function updateConducteur(Request $request, int $id) : JsonResponse {
+        try {
+            $this->clientRepo->updatePermisConducteur($id, $request->all());
+        } catch (\Exception $e) {
+            return $this->sendError('Conducteur not updated', ['error' => $e->getMessage()], 500);
+        }
+        $client = $this->clientRepo->getClientById($id);
+        $conducteur = $client->permis()->latest()->first();
+        $success = ['conducteur' => new PermisResource($conducteur)];
+        return $this->sendResponse($success, 'Conducteur updated successfully');
+    }
+
+
 }

@@ -23,7 +23,7 @@ return new class extends Migration
             $table->string('num_rue_client', 10);
             $table->string('email_client')->unique();
             $table->date('date_naissance_client');
-            $table->foreignIdFor(\App\Models\User::class)->constrained()
+            $table->foreignIdFor(\App\Models\User::class)->nullable()->constrained()
                 ->onUpdate('cascade')
                 ->onDelete('cascade');
             $table->timestamps();

@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Models\Client;
+use Illuminate\Support\Collection;
 
 interface ClientRepositoryInterface
 {
@@ -11,7 +12,7 @@ interface ClientRepositoryInterface
      *
      * @return array<Client>
      */
-    public function getAllClients() : array;
+    public function getAllClients() : Collection;
 
     /**
      * Retourne un client par son ID.
@@ -46,15 +47,6 @@ interface ClientRepositoryInterface
     public function addFacturation(int $clientId, array $data): void;
 
     /**
-     * Crée un utilisateur pour un client.
-     *
-     * @param int $clientId
-     * @param array $data
-     * @return void
-     */
-    public function createUserForClient(int $clientId, array $data): void;
-
-    /**
      * Met à jour un client.
      *
      * @param int $id
@@ -64,12 +56,20 @@ interface ClientRepositoryInterface
     public function updateClient($id, array $data) : Client;
 
     /**
-     * Supprime un client.
+     * Met à jour un conducteur d'un client.
      *
-     * @param int $id
-     * @return void
+     * @param int $conducteurId
+     * @param array $data
+     * @return Client
      */
-    public function deleteClient($id) : void;
+    public function updatePermisConducteur(int $conducteurId, array $data): void;
 
-
+    /**
+     * Met à jour une facturation d'un client.
+     *
+     * @param int $facturationId
+     * @param array $data
+     * @return Client
+     */
+    public function updateFacturation(int $facturationId, array $data): void;
 }
