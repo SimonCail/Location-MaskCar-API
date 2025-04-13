@@ -9,6 +9,7 @@ use App\Models\Client;
 use App\Repositories\ClientRepositoryInterface;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class ClientController extends BaseController
 {
@@ -41,15 +42,11 @@ class ClientController extends BaseController
      */
     public function store(ClientRequest $request) : JsonResponse
     {
-        if ($request->user()->cannot('create', Client::class)) {
-            return $this->sendError('Client not created', ['error' => 'You are not authorized to create this client'], 403);
-        }
         try {
-            $client = $this->clientRepo->createClient($request->validated());
+            $client = $this->clientRepo->createClient($request->all());
         }catch (\Exception $e) {
             return $this->sendError('Client not created', ['error' => $e->getMessage()], 500);
         }
-
         $success = ['client' => new ClientResource($client)];
         return $this->sendResponse($success, 'Client created successfully');
     }

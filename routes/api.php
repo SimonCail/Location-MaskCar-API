@@ -9,6 +9,8 @@ use App\Http\Controllers\Api\OptionController;
 use App\Http\Controllers\Api\VoitureController;
 use Illuminate\Support\Facades\Route;
 
+Route::post('/clients', [ClientController::class, 'store'])->withoutMiddleware('auth:sanctum')->name('clients.store');
+
 Route::controller(AuthController::class)->group(function () {
     Route::post('login', 'login')->name('login');
     Route::post('register', 'register')->name('register');
@@ -21,7 +23,6 @@ Route::controller(AuthController::class)->group(function () {
 Route::prefix('clients')->middleware('auth:sanctum')->group(function () {
     Route::get('/', [ClientController::class, 'index'])->name('clients.index');
     Route::get('/{id}', [ClientController::class, 'show'])->name('clients.show');
-    Route::post('/', [ClientController::class, 'store'])->name('clients.store');
     Route::put('/{id}', [ClientController::class, 'update'])->name('clients.update');
     Route::put('/{id}/facturation', [ClientController::class, 'updateFacturation'])->name('clients.update.facturation');
     Route::put('/{id}/conducteur', [ClientController::class, 'updateConducteur'])->name('clients.update.conducteur');
