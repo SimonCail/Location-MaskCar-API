@@ -19,43 +19,53 @@ use Illuminate\Support\Str;
 
 class AuthController extends BaseController
 {
-    public function register(ClientRequest $request) : JsonResponse{
+    public function register(ClientRequest $request) : JsonResponse
+    {
         $validatedData = $request->validate(array_merge($request->rules(), [
-            'password' => 'required|string|min:8|confirmed',
+            'password' => 'required|string|min:6',
         ]));
         try {
-            DB::Transaction(function () use ($validatedData, &$user, &$client) {
-                $email = Str::of(strtolower($validatedData['prenom_client']) . '.' . strtolower($validatedData['nom_client']) . '@domain.fr')->ascii();
-                $rules = ['email_client' => 'unique:users,email'];
-                $input = ['email_client' => $email];
-                if(!Validator::make($input, $rules, ['unique' => 'L\'adresse mail est déjà utilisée'])->passes()) {
-                    throw new \Exception('Email already exists.');
-                }
-                $user = User::create([
-                    'nom' => $validatedData['nom_client'],
-                    'prenom' => $validatedData['prenom_client'],
-                    'email' => $email,
-                    'password' => Hash::make($validatedData['password']),
-                ]);
-                $client = Client::create([
-                    'nom_client' => $validatedData['nom_client'],
-                    'prenom_client' => $validatedData['prenom_client'],
-                    'adresse_client' => $validatedData['adresse_client'],
-                    'code_postal_client' => $validatedData['code_postal_client'],
-                    'ville_client' => $validatedData['ville_client'],
-                    'user_id' => $user->id,
-                ]);
-            });
-        }catch (\Exception $e){
+            DB::beginTransaction();
+
+            $email = Str::of(strtolower($validatedData['prenom_client']) . '.' . strtolower($validatedData['nom_client']) . '@domain.fr')->ascii();
+
+            if (User::where('email', $email)->exists()) {
+                throw new \Exception('L\'adresse mail est déjà utilisée');
+            }
+
+            $user = User::create([
+                'nom' => $validatedData['nom_client'],
+                'prenom' => $validatedData['prenom_client'],
+                'email' => $email,
+                'password' => Hash::make($validatedData['password']),
+            ]);
+
+            $client = Client::create([
+                'nom_client' => $validatedData['nom_client'],
+                'prenom_client' => $validatedData['prenom_client'],
+                'nom_rue_client' => $validatedData['nom_rue_client'],
+                'num_rue_client' => $validatedData['num_rue_client'],
+                'tel_client' => $validatedData['tel_client'],
+                'code_postal_client' => $validatedData['code_postal_client'], // Assurez-vous que cette ligne est présente
+                'ville_client' => $validatedData['ville_client'],
+                'date_naissance_client' => $validatedData['date_naissance_client'],
+                'pays_client' => $validatedData['pays_client'],
+                'email_client' => $email,
+                'user_id' => $user->id,
+            ]);
+
+            DB::commit();
+
+            $success['token'] = $user->createToken('auth_token')->plainTextToken;
+            $success['token_type'] = 'Bearer';
+            $success['client'] = new ClientResource($client);
+
+            return $this->sendResponse($success, 'Client enregistré avec succès.');
+
+        } catch (\Exception $e) {
             DB::rollBack();
             return $this->sendError('Error.', ['error' => $e->getMessage()], 422);
         }
-
-        $success['token'] = $user->createToken('auth_token')->plainTextToken;
-        $success['token_type'] = 'Bearer';
-        $success['client'] = new ClientResource($client);
-
-        return $this->sendResponse($success, 'Personne register successfully.');
     }
 
     /**
