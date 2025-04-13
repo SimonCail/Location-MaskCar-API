@@ -23,17 +23,17 @@ class AuthController extends BaseController
 
         try {
             DB::Transaction(function () use ($validatedData, &$user, &$client) {
-                $email = Str::of(strtolower($validatedData['prenom']) . '.' . strtolower($validatedData['nom']) . '@domain.fr')->ascii();
-                $rules = ['email' => 'unique:users,email'];
-                $input = ['email' => $email];
+                $email = Str::of(strtolower($validatedData['prenom_client']) . '.' . strtolower($validatedData['nom_client']) . '@domain.fr')->ascii();
+                $rules = ['email_client' => 'unique:users,email'];
+                $input = ['email_client' => $email];
                 if(!Validator::make($input, $rules, ['unique' => 'L\'adresse mail est déjà utilisée'])->passes()) {
                     throw new \Exception('Email already exists.');
                 }
                 $user = User::create([
-                    'nom' => $validatedData['nom'],
-                    'prenom' => $validatedData['prenom'],
+                    'nom' => $validatedData['nom_client'],
+                    'prenom' => $validatedData['prenom_client'],
                     'email' => $email,
-                    'password' => Hash::make($validatedData['password']),
+                    'password' => Hash::make($validatedData['password_client']),
                 ]);
                 $client = Client::create([
                     'nom' => $validatedData['nom'],
