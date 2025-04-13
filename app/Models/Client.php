@@ -28,7 +28,7 @@ class Client extends Model
         'nom_client',
         'prenom_client',
         'tel_client',
-        'code_postale_client',
+        'code_postal_client',
         'ville_client',
         'pays_client',
         'num_rue_client',
@@ -68,7 +68,7 @@ class Client extends Model
      */
     public function factures(): HasMany
     {
-        return $this->hasMany(Facture::class, 'id_client');
+        return $this->hasMany(Facture::class, 'client_id');
     }
 
     /**
