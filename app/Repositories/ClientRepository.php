@@ -4,72 +4,46 @@ namespace App\Repositories;
 
 use App\Models\Client;
 
-interface ClientRepository
+class ClientRepository implements ClientRepositoryInterface
 {
-    /**
-     * Retourne tous les clients.
-     *
-     * @return array<Client>
-     */
-    public function getAllClients() : array;
 
-    /**
-     * Retourne un client par son ID.
-     *
-     * @param int $id
-     * @return Client
-     */
-    public function getClientById($id) : Client;
+    public function getAllClients(): array
+    {
+        // TODO: Implement getAllClients() method.
+    }
 
-    /**
-     * Crée un client.
-     *
-     * @param string $email
-     * @return Client
-     */
-    public function createClient(array $data): Client;
+    public function getClientById($id): Client
+    {
+        // TODO: Implement getClientById() method.
+    }
 
-    /**
-     * Ajoute un conducteur à un client.
-     *
-     * @param string $email
-     * @return Client
-     */
-    public function addConducteur(int $clientId, array $data): void;
+    public function createClient(array $data): Client
+    {
+        // TODO: Implement createClient() method.
+    }
 
-    /**
-     * Ajoute une facturation à un client.
-     *
-     * @param string $email
-     * @return Client
-     */
-    public function addFacturation(int $clientId, array $data): void;
+    public function addConducteur(int $clientId, array $data): void
+    {
+        // TODO: Implement addConducteur() method.
+    }
 
-    /**
-     * Crée un utilisateur pour un client.
-     *
-     * @param int $clientId
-     * @param array $data
-     * @return void
-     */
-    public function createUserForClient(int $clientId, array $data): void;
+    public function addFacturation(int $clientId, array $data): void
+    {
+        // TODO: Implement addFacturation() method.
+    }
 
-    /**
-     * Met à jour un client.
-     *
-     * @param int $id
-     * @param array $data
-     * @return Client
-     */
-    public function updateClient($id, array $data) : Client;
+    public function createUserForClient(int $clientId, array $data): void
+    {
+        // TODO: Implement createUserForClient() method.
+    }
 
-    /**
-     * Supprime un client.
-     *
-     * @param int $id
-     * @return void
-     */
-    public function deleteClient($id) : void;
+    public function updateClient($id, array $data): Client
+    {
+        // TODO: Implement updateClient() method.
+    }
 
-
+    public function deleteClient($id): void
+    {
+        // TODO: Implement deleteClient() method.
+    }
 }
