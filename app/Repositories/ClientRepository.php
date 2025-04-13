@@ -58,7 +58,24 @@ class ClientRepository implements ClientRepositoryInterface
 
     public function addConducteur(int $clientId, array $data): void
     {
-        // TODO: Implement addConducteur() method.
+        try {
+            $client = $this->getClientById($clientId);
+
+            if (!$client) {
+                throw new \Exception('Client non trouvé', 404);
+            }
+
+            $client->permis()->create([
+                'num_permis_client' => $data['num_permis_client'],
+                'date_permis_client' => $data['date_permis_client'],
+                'pays_permis_client' => $data['pays_permis_client'],
+                'date_naissance_client' => $data['date_naissance_client'],
+                'client_id' => $client->id,
+            ]);
+
+        } catch (\Exception $e) {
+            throw new \Exception('Erreur lors de la création du conducteur: ' . $e->getMessage(), 500);
+        }
     }
 
     public function addFacturation(int $clientId, array $data): void

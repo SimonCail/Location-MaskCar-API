@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ClientRequest;
 use App\Http\Resources\ClientResource;
+use App\Http\Resources\FactureResource;
+use App\Http\Resources\PermisResource;
 use App\Models\Client;
 use App\Repositories\ClientRepositoryInterface;
 use Illuminate\Http\JsonResponse;
@@ -86,8 +88,26 @@ class ClientController extends BaseController
         } catch (\Exception $e) {
             return $this->sendError('Facturation not created', ['error' => $e->getMessage()], 500);
         }
-
-        return $this->sendResponse([], 'Facturation created successfully');
+        $client = $this->clientRepo->getClientById($id);
+        $facture = $client->factures()->latest()->first();
+        $success = ['facture' => new FactureResource($facture)];
+        return $this->sendResponse($success, 'Facturation created successfully');
     }
+
+    /**
+     * Ajout un Permis à un conducteur.
+     */
+    public function storeConducteur(Request $request, int $id) : JsonResponse {
+        try {
+            $this->clientRepo->addConducteur($id, $request->all());
+        } catch (\Exception $e) {
+            return $this->sendError('Conducteur not created', ['error' => $e->getMessage()], 500);
+        }
+        $client = $this->clientRepo->getClientById($id);
+        $conducteur = $client->permis()->latest()->first();
+        $success = ['conducteur' => new PermisResource($conducteur)];
+        return $this->sendResponse($success, 'Conducteur created successfully');
+    }
+
 
 }
