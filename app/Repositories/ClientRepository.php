@@ -20,8 +20,8 @@ class ClientRepository implements ClientRepositoryInterface
     public function createClient(array $data): Client
     {
         return Client::create([
-            'nom_client' => $data['nom_client'],
-            'prenom_client' => $data['prenom_client'],
+            'nom_client' => $data['nom'],
+            'prenom_client' => $data['prenom'],
             'num_rue_client' => $data['num_rue_client'],
             'code_postale_client' => $data['code_postal_client'],
             'ville_client' => $data['ville'],
