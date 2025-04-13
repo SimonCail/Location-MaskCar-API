@@ -22,7 +22,7 @@ return new class extends Migration
             $table->string('liste_location');
             $table->date('debut_location');
             $table->date('fin_location');
-            $table->enum('etat_location', ['en cours', 'terminée']);
+            $table->enum('etat_location', ['en cours', 'terminée' , 'annulée']);
             $table->decimal('prix_location', 10, 2);
             $table->foreignIdFor(Client::class)->constrained()->onDelete('cascade');
             $table->foreignIdFor(Voiture::class)->constrained()->onDelete('cascade');
