@@ -35,7 +35,7 @@ class AuthController extends BaseController
                     'nom' => $validatedData['nom_client'],
                     'prenom' => $validatedData['prenom_client'],
                     'email' => $email,
-                    'password' => Hash::make($validatedDataUser['password']),
+                    'password' => Hash::make($validatedData['password']),
                 ]);
                 $client = Client::create([
                     'nom_client' => $validatedData['nom_client'],
