@@ -49,9 +49,16 @@ class ClientController extends BaseController
     /**
      * Display the specified resource.
      */
-    public function show(Client $client)
+    public function show($id) : JsonResponse
     {
-        //
+        try {
+            $client = $this->clientRepo->getClientById($id);
+        } catch (\Exception $e) {
+            return $this->sendError($e->getMessage(), [], $e->getCode() ?: 404);
+        }
+
+        $data = ['client' => new ClientResource($client)];
+        return $this->sendResponse($data, 'Client retrieved successfully');
     }
 
     /**

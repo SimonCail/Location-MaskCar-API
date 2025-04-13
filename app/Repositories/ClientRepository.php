@@ -3,6 +3,8 @@
 namespace App\Repositories;
 
 use App\Models\Client;
+use GuzzleHttp\Exception\ClientException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class ClientRepository implements ClientRepositoryInterface
 {
@@ -42,7 +44,11 @@ class ClientRepository implements ClientRepositoryInterface
 
     public function getClientById($id): Client
     {
-        // TODO: Implement getClientById() method.
+        try {
+            return Client::findOrFail($id);
+        } catch (ModelNotFoundException $e) {
+            throw new \Exception('Client not found', 404);
+        }
     }
 
     public function createClient(array $data): Client
