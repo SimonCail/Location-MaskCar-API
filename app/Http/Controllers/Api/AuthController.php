@@ -36,11 +36,11 @@ class AuthController extends BaseController
                     'password' => Hash::make($validatedData['password_client']),
                 ]);
                 $client = Client::create([
-                    'nom' => $validatedData['nom'],
-                    'prenom' => $validatedData['prenom'],
-                    'adresse' => $validatedData['adresse'],
-                    'code_postal' => $validatedData['code_postal'],
-                    'ville' => $validatedData['ville'],
+                    'nom_client' => $validatedData['nom_client'],
+                    'prenom_client' => $validatedData['prenom_client'],
+                    'adresse_client' => $validatedData['adresse_client'],
+                    'code_postal_client' => $validatedData['code_postal_client'],
+                    'ville_client' => $validatedData['ville_client'],
                     'user_id' => $user->id,
                 ]);
             });
