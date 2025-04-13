@@ -66,14 +66,17 @@ class ClientRepository implements ClientRepositoryInterface
         // TODO: Implement addFacturation() method.
     }
 
-    public function createUserForClient(int $clientId, array $data): void
-    {
-        // TODO: Implement createUserForClient() method.
-    }
-
     public function updateClient($id, array $data): Client
     {
-        // TODO: Implement updateClient() method.
+        try {
+            $client = Client::findOrFail($id);
+            $client->update($data);
+            return $client;
+        } catch (ModelNotFoundException $e) {
+            throw new \Exception('Client not found', 404);
+        } catch (\Exception $e) {
+            throw new \Exception('Error updating client', 500);
+        }
     }
 
     public function deleteClient($id): void

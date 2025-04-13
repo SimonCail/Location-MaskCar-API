@@ -61,20 +61,20 @@ class ClientController extends BaseController
         return $this->sendResponse($data, 'Client retrieved successfully');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Client $client)
-    {
-        //
-    }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Client $client)
+    public function update(Request $request, int $id) : JsonResponse
     {
-        //
+        try {
+            $client = $this->clientRepo->updateClient($id, $request->all());
+        } catch (\Exception $e) {
+            return $this->sendError('Client not updated', ['error' => $e->getMessage()], 500);
+        }
+
+        $success = ['client' => new ClientResource($client)];
+        return $this->sendResponse($success, 'Client updated successfully');
     }
 
     /**

@@ -47,15 +47,6 @@ interface ClientRepositoryInterface
     public function addFacturation(int $clientId, array $data): void;
 
     /**
-     * Crée un utilisateur pour un client.
-     *
-     * @param int $clientId
-     * @param array $data
-     * @return void
-     */
-    public function createUserForClient(int $clientId, array $data): void;
-
-    /**
      * Met à jour un client.
      *
      * @param int $id
