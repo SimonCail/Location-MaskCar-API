@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ClientRequest;
+use App\Http\Resources\ClientResource;
 use App\Models\Client;
 use App\Repositories\ClientRepositoryInterface;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class ClientController extends BaseController
@@ -37,17 +39,19 @@ class ClientController extends BaseController
     /**
      * Store a newly created resource in storage.
      */
-    public function store(ClientRequest $request)
+    public function store(ClientRequest $request) : JsonResponse
     {
-        $client = $this->clientRepo->createClient($request->validated());
-
         if ($request->user()->cannot('create', Client::class)) {
             return $this->sendError('Client not created', ['error' => 'You are not authorized to create this client'], 403);
         }
+        try {
+            $client = $this->clientRepo->createClient($request->validated());
+        }catch (\Exception $e) {
+            return $this->sendError('Client not created', ['error' => $e->getMessage()], 500);
+        }
 
-        return response()->json($client, 201);
-
-
+        $success = ['client' => new ClientResource($client)];
+        return $this->sendResponse($success, 'Client created successfully');
     }
 
     /**
