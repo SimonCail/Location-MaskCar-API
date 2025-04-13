@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\CategorieController;
 use App\Http\Controllers\Api\ClientController;
 use App\Http\Controllers\Api\GarantieController;
 use App\Http\Controllers\Api\OptionController;
+use App\Http\Controllers\Api\VoitureController;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(AuthController::class)->group(function () {
