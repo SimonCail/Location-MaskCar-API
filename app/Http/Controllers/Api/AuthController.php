@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Requests\ClientRequest;
+use App\Http\Requests\UserRequest;
 use App\Http\Resources\ClientResource;
 use App\Http\Resources\PersonneResource;
 use App\Http\Resources\UserResource;
@@ -19,8 +20,9 @@ use Illuminate\Support\Str;
 class AuthController extends BaseController
 {
     public function register(ClientRequest $request) : JsonResponse{
-        $validatedData = $request->validated();
-
+        $validatedData = $request->validate(array_merge($request->rules(), [
+            'password' => 'required|string|min:8|confirmed',
+        ]));
         try {
             DB::Transaction(function () use ($validatedData, &$user, &$client) {
                 $email = Str::of(strtolower($validatedData['prenom_client']) . '.' . strtolower($validatedData['nom_client']) . '@domain.fr')->ascii();
@@ -33,7 +35,7 @@ class AuthController extends BaseController
                     'nom' => $validatedData['nom_client'],
                     'prenom' => $validatedData['prenom_client'],
                     'email' => $email,
-                    'password' => Hash::make($validatedData['password_client']),
+                    'password' => Hash::make($validatedDataUser['password']),
                 ]);
                 $client = Client::create([
                     'nom_client' => $validatedData['nom_client'],
