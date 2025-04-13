@@ -114,4 +114,60 @@ class ClientRepository implements ClientRepositoryInterface
         }
     }
 
+    public function updatePermisConducteur(int $conducteurId, array $data): void
+    {
+        try {
+            $client = $this->getClientById($conducteurId);
+
+            if (!$client) {
+                throw new \Exception('Client non trouvé', 404);
+            }
+
+            $permis = $client->permis()->latest()->first();
+
+            if (!$permis) {
+                throw new \Exception('Permis de conducteur non trouvé', 404);
+            }
+
+            $permis->update([
+                'num_permis_client' => $data['num_permis_client'] ?? $permis->num_permis_client,
+                'date_permis_client' => $data['date_permis_client'] ?? $permis->date_permis_client,
+                'pays_permis_client' => $data['pays_permis_client'] ?? $permis->pays_permis_client,
+                'date_naissance_client' => $data['date_naissance_client'] ?? $permis->date_naissance_client,
+            ]);
+        } catch (ModelNotFoundException $e) {
+            throw new \Exception('Permis de conducteur non trouvé', 404);
+        } catch (\Exception $e) {
+            throw new \Exception('Erreur lors de la mise à jour du permis: ' . $e->getMessage(), 500);
+        }
+    }
+
+    public function updateFacturation(int $facturationId, array $data): void
+    {
+        try {
+            $client = $this->getClientById($facturationId);
+
+            if (!$client) {
+                throw new \Exception('Client non trouvé', 404);
+            }
+
+            $facture = $client->factures()->latest()->first();
+
+            if (!$facture) {
+                throw new \Exception('Facturation non trouvée', 404);
+            }
+
+            $facture->update([
+                'nom_rue_facture' => $data['nom_rue_client'] ?? $facture->nom_rue_facture,
+                'code_postal_facture' => $data['code_postal_client'] ?? $facture->code_postal_facture,
+                'ville_facture' => $data['ville_client'] ?? $facture->ville_facture,
+                'pays_facture' => $data['pays_client'] ?? $facture->pays_facture,
+                'num_rue_facture' => $data['num_rue_client'] ?? $facture->num_rue_facture,
+            ]);
+        } catch (ModelNotFoundException $e) {
+            throw new \Exception('Facturation not found', 404);
+        } catch (\Exception $e) {
+            throw new \Exception('Error updating facturation: ' . $e->getMessage(), 500);
+        }
+    }
 }

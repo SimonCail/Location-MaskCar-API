@@ -54,4 +54,22 @@ interface ClientRepositoryInterface
      * @return Client
      */
     public function updateClient($id, array $data) : Client;
+
+    /**
+     * Met à jour un conducteur d'un client.
+     *
+     * @param int $conducteurId
+     * @param array $data
+     * @return Client
+     */
+    public function updatePermisConducteur(int $conducteurId, array $data): void;
+
+    /**
+     * Met à jour une facturation d'un client.
+     *
+     * @param int $facturationId
+     * @param array $data
+     * @return Client
+     */
+    public function updateFacturation(int $facturationId, array $data): void;
 }

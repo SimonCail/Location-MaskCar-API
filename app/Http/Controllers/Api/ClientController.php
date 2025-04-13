@@ -95,7 +95,11 @@ class ClientController extends BaseController
     }
 
     /**
-     * Ajout un Permis à un conducteur.
+     * Ajoute un conducteur à un client.
+     *
+     * @param Request $request
+     * @param int $id
+     * @return JsonResponse
      */
     public function storeConducteur(Request $request, int $id) : JsonResponse {
         try {
@@ -107,6 +111,44 @@ class ClientController extends BaseController
         $conducteur = $client->permis()->latest()->first();
         $success = ['conducteur' => new PermisResource($conducteur)];
         return $this->sendResponse($success, 'Conducteur created successfully');
+    }
+
+    /**
+     * Met à jour une facturation d'un client.
+     *
+     * @param Request $request
+     * @param int $id
+     * @return JsonResponse
+     */
+    public function updateFacturation(Request $request, int $id) : JsonResponse {
+        try {
+            $this->clientRepo->updateFacturation($id, $request->all());
+        } catch (\Exception $e) {
+            return $this->sendError('Facturation not updated', ['error' => $e->getMessage()], 500);
+        }
+        $client = $this->clientRepo->getClientById($id);
+        $facture = $client->factures()->latest()->first();
+        $success = ['facture' => new FactureResource($facture)];
+        return $this->sendResponse($success, 'Facturation updated successfully');
+    }
+
+    /**
+     * Met à jour un conducteur d'un client.
+     *
+     * @param Request $request
+     * @param int $id
+     * @return JsonResponse
+     */
+    public function updateConducteur(Request $request, int $id) : JsonResponse {
+        try {
+            $this->clientRepo->updatePermisConducteur($id, $request->all());
+        } catch (\Exception $e) {
+            return $this->sendError('Conducteur not updated', ['error' => $e->getMessage()], 500);
+        }
+        $client = $this->clientRepo->getClientById($id);
+        $conducteur = $client->permis()->latest()->first();
+        $success = ['conducteur' => new PermisResource($conducteur)];
+        return $this->sendResponse($success, 'Conducteur updated successfully');
     }
 
 
