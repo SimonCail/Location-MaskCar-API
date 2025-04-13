@@ -7,9 +7,37 @@ use App\Models\Client;
 class ClientRepository implements ClientRepositoryInterface
 {
 
-    public function getAllClients(): array
+    public function getAllClients(array $params = []): \Illuminate\Support\Collection
     {
-        // TODO: Implement getAllClients() method.
+        $query = Client::query();
+
+        if (isset($params['sort'])) {
+            $query->orderBy($params['sort'], $params['order'] ?? 'asc');
+        }
+
+        if (!empty($params['nom'])) {
+            $query->where('nom_client', 'like', '%' . $params['nom'] . '%');
+        }
+
+        if (!empty($params['prenom'])) {
+            $query->where('prenom_client', 'like', '%' . $params['prenom'] . '%');
+        }
+
+        if (!empty($params['email'])) {
+            $query->where('email_client', 'like', '%' . $params['email'] . '%');
+        }
+
+        if (!empty($params['telephone'])) {
+            $query->where('tel_client', 'like', '%' . $params['telephone'] . '%');
+        }
+
+        if (!empty($params['identification'])) {
+            $query->whereHas('locations', function($q) use ($params) {
+                $q->where('identifiant', 'like', '%' . $params['identification'] . '%');
+            });
+        }
+
+        return $query->get();
     }
 
     public function getClientById($id): Client

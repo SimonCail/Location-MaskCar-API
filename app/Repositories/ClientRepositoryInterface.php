@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Models\Client;
+use Illuminate\Support\Collection;
 
 interface ClientRepositoryInterface
 {
@@ -11,7 +12,7 @@ interface ClientRepositoryInterface
      *
      * @return array<Client>
      */
-    public function getAllClients() : array;
+    public function getAllClients() : Collection;
 
     /**
      * Retourne un client par son ID.

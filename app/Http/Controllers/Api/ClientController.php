@@ -24,18 +24,13 @@ class ClientController extends BaseController
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request): JsonResponse
     {
-        //
+        $collection = $this->clientRepo->getAllClients($request->only(['sort', 'order', 'nom', 'prenom', 'email', 'telephone', 'identification']));
+        $success = ['clients' => ClientResource::collection($collection)];
+        return $this->sendResponse($success, 'Clients retrieved successfully');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
 
     /**
      * Store a newly created resource in storage.
