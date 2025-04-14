@@ -19,6 +19,23 @@ class UserSeeder extends Seeder
             'prenom' => 'Duchmol',
             'email' => 'robert.duchmol@domain.fr',
             'password' => Hash::make('GrosSecret'),
+            'role' => 'admin',
+        ])->create();
+
+        $agentReservation1 = User::factory([
+            'nom' => 'Morel',
+            'prenom' => 'Mathias',
+            'email' => 'morel.mathias@domain.fr',
+            'password' => Hash::make('GrosSecret2'),
+            'role' => 'agent',
+        ])->create();
+
+        $agentReservation2 = User::factory([
+            'nom' => 'Cornet',
+            'prenom' => 'Benjamin',
+            'email' => 'cornet.benjamin@domain.fr',
+            'password' => Hash::make('GrosSecret3'),
+            'role' => 'agent',
         ])->create();
     }
 }
