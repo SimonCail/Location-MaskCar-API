@@ -8,6 +8,7 @@ use App\Models\Voiture;
 use Exception;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
 
 class ReservationRepository implements ReservationRepositoryInterface
 {
@@ -23,12 +24,24 @@ class ReservationRepository implements ReservationRepositoryInterface
         if (!$voiture) {
             throw new Exception('Voiture non trouvée', 404);
         }
+
+        $location = Location::create($data);
+
         $retrait = Retrait::create([
             'date_retrait' => $data['debut_location'],
-            'heure_retrait' => $data['heure_retrait'],
-            'lieu_retrait' => $data['lieu_retrait'],
+            'kilometrage' => $voiture->kilometrage,
+            'niveau_essence' => "Plein",
+            'etat_exterieur' => "Bon",
+            'etat_interieur' => "Bon",
+            'commentaire' => "Aucun",
+            'voiture_id' => $id_voiture,
+            'location_id' => $location->id,
+            'client_id' => $data['client_id'],
         ]);
-        return Location::create($data);
+
+        $location->retrait()->save($retrait);
+
+        return $location;
     }
 
 

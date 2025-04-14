@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Location extends Model
 {
@@ -83,17 +84,17 @@ class Location extends Model
     /**
      * Obtenir le retour associé à la location.
      */
-    public function retour(): HasMany
+    public function retour(): HasOne
     {
-        return $this->hasMany(Retour::class, 'retour_id');
+        return $this->hasOne(Retour::class, 'retour_id');
     }
 
     /**
      * Obtenir le retrait associé à la location.
      */
-    public function retrait(): HasMany
+    public function retrait(): HasOne
     {
-        return $this->hasMany(Retrait::class, 'retrait_id');
+        return $this->hasOne(Retrait::class, 'retrait_id');
     }
 
     /**

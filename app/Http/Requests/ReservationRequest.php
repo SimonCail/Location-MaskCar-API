@@ -29,7 +29,8 @@ class ReservationRequest extends FormRequest
             'prix_location' => 'required|numeric',
             'client_id' => 'required|exists:clients,id',
             'voiture_id' => 'required|exists:voitures,id',
-            'garantie_id' => 'required|exists:garanties,id',
+            'garantie_id' => 'nullable|exists:garanties,id',
+            'avenant_id' => 'nullable|exists:avenants,id',
         ];
     }
 
