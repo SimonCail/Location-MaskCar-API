@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Location extends Model
 {
@@ -33,8 +34,6 @@ class Location extends Model
         'voiture_id',
         'garantie_id',
         'avenant_id',
-        'retour_id',
-        'retrait_id',
     ];
 
     /**
@@ -84,17 +83,17 @@ class Location extends Model
     /**
      * Obtenir le retour associé à la location.
      */
-    public function retour(): BelongsTo
+    public function retour(): HasMany
     {
-        return $this->belongsTo(Retour::class, 'retour_id');
+        return $this->hasMany(Retour::class, 'retour_id');
     }
 
     /**
      * Obtenir le retrait associé à la location.
      */
-    public function retrait(): BelongsTo
+    public function retrait(): HasMany
     {
-        return $this->belongsTo(Retrait::class, 'retrait_id');
+        return $this->hasMany(Retrait::class, 'retrait_id');
     }
 
     /**

@@ -3,6 +3,8 @@
 namespace App\Repositories;
 
 use App\Models\Location;
+use App\Models\Retrait;
+use App\Models\Voiture;
 use Exception;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Collection;
@@ -16,6 +18,16 @@ class ReservationRepository implements ReservationRepositoryInterface
 
     public function createLocation(array $data): Location
     {
+        $id_voiture = $data['voiture_id'];
+        $voiture = Voiture::find($id_voiture);
+        if (!$voiture) {
+            throw new Exception('Voiture non trouvée', 404);
+        }
+        $retrait = Retrait::create([
+            'date_retrait' => $data['debut_location'],
+            'heure_retrait' => $data['heure_retrait'],
+            'lieu_retrait' => $data['lieu_retrait'],
+        ]);
         return Location::create($data);
     }
 
