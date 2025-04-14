@@ -22,7 +22,7 @@ class ReservationController extends BaseController
      */
     public function index(Request $request): JsonResponse
     {
-        $collection = $this->reservationRepo->getAllLocations();
+        $collection = $this->reservationRepo->getAllLocations($request->only(['client_id', 'voiture_id', 'date_debut', 'date_fin']));
         $success = ['reservations' => ReservationResource::collection($collection)];
         return $this->sendResponse($success, 'Reservations retrieved successfully');
     }

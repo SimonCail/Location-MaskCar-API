@@ -12,9 +12,19 @@ use Illuminate\Support\Facades\Log;
 
 class ReservationRepository implements ReservationRepositoryInterface
 {
-    public function getAllLocations(): Collection
+    public function getAllLocations(array $params = []): Collection
     {
-        return Location::with(['client', 'voiture', 'garantie', 'avenant', 'retour', 'retrait'])->get();
+        $query = Location::query();
+        if (!empty($params['client_id'])) {
+            $query->where('client_id', $params['client_id']);
+        }
+        if (!empty($params['voiture_id'])) {
+            $query->where('voiture_id', $params['voiture_id']);
+        }
+        if (!empty($params['date_debut']) && !empty($params['date_fin'])) {
+            $query->whereBetween('debut_location', [$params['date_debut'], $params['date_fin']]);
+        }
+        return $query->get();
     }
 
     public function createLocation(array $data): Location
