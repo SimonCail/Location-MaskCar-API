@@ -11,6 +11,7 @@ use App\Models\Client;
 use App\Repositories\ClientRepositoryInterface;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
 
 class ClientController extends BaseController
@@ -28,6 +29,10 @@ class ClientController extends BaseController
      */
     public function index(Request $request): JsonResponse
     {
+        if (!Gate::allows('voir-clients', auth()->user())) {
+            return response()->json(['message' => 'Accès refusé'], 403);
+        }
+
         $collection = $this->clientRepo->getAllClients($request->only(['sort', 'order', 'nom', 'prenom', 'email', 'telephone', 'identification']));
         $success = ['clients' => ClientResource::collection($collection)];
         return $this->sendResponse($success, 'Clients retrieved successfully');

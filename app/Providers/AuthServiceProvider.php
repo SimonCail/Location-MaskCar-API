@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Enum\Role;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -20,22 +21,18 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Gate::define('admin', fn($user) => $user->role === 'admin');
+        Gate::define('voir-clients', fn($user) => in_array($user->role, [Role::ADMIN, Role::AGENT]));
 
-        Gate::define('agent', fn($user) => $user->role === 'agent');
+        Gate::define('admin', fn($user) => $user->role === Role::ADMIN);
+        Gate::define('agent', fn($user) => $user->role === Role::AGENT);
+        Gate::define('client', fn($user) => $user->role === Role::CLIENT);
 
-        Gate::define('client', fn($user) => $user->role === 'client');
+        Gate::define('creer-reservation', fn($user) => in_array($user->role, [Role::AGENT, Role::CLIENT]));
+        Gate::define('edit-reservation', fn($user) => $user->role === Role::AGENT);
+        Gate::define('consult-reservations', fn($user) => in_array($user->role, [Role::AGENT, Role::CLIENT]));
+        Gate::define('effec-retour-retrait', fn($user) => $user->role === Role::AGENT);
+        Gate::define('ajout-avenant', fn($user) => $user->role === Role::AGENT);
+        Gate::define('access-totale', fn($user) => $user->role === Role::ADMIN);
 
-        Gate::define('creer-reservation', fn($user) => in_array($user->role, ['agent', 'client']));
-
-        Gate::define('edit-reservation', fn($user) => $user->role === 'agent');
-
-        Gate::define('consult-reservations', fn($user) => in_array($user->role, ['agent', 'client']));
-
-        Gate::define('effec-retour-retrait', fn($user) => $user->role === 'agent');
-
-        Gate::define('ajout-avenant', fn($user) => $user->role === 'agent');
-
-        Gate::define('access-totale', fn($user) => $user->role === 'admin');
     }
 }
