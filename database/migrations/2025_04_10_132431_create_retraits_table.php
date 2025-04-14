@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Client;
 use App\Models\Location;
 use App\Models\User;
 use App\Models\Voiture;
@@ -22,9 +23,8 @@ return new class extends Migration
             $table->string('etat_exterieur');
             $table->string('etat_interieur');
             $table->string('commentaire');
-            $table->foreignIdFor(User::class)->constrained()->onDelete('cascade');
+            $table->foreignIdFor(Client::class)->constrained()->onDelete('cascade');
             $table->foreignIdFor(Voiture::class)->constrained()->onDelete('cascade');
-            $table->foreignIdFor(Location::class)->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }

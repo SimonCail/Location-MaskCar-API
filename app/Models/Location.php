@@ -35,6 +35,7 @@ class Location extends Model
         'voiture_id',
         'garantie_id',
         'avenant_id',
+        'retrait_id'
     ];
 
     /**
