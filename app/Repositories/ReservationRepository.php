@@ -16,20 +16,9 @@ class ReservationRepository implements ReservationRepositoryInterface
 
     public function createLocation(array $data): Location
     {
-        return Location::create([
-            'liste_location' => $data['liste_location'],
-            'debut_location' => $data['debut_location'],
-            'fin_location' => $data['fin_location'],
-            'etat_location' => $data['etat_location'],
-            'prix_location' => $data['prix_location'],
-            'client_id' => $data['client_id'],
-            'voiture_id' => $data['voiture_id'],
-            'garantie_id' => $data['garantie_id'],
-            'avenant_id' => $data['avenant_id'],
-            'retour_id' => $data['retour_id'],
-            'retrait_id' => $data['retrait_id'],
-        ]);
+        return Location::create($data);
     }
+
 
     public function getLocationById(int $id): Location
     {

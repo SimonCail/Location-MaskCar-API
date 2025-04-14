@@ -16,7 +16,7 @@ class ReservationResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'liste_location_location' => $this->liste_location_location,
+            'liste_location' => $this->liste_location,
             'debut_location' => $this->debut_location,
             'fin_location' => $this->fin_location,
             'etat_location' => $this->etat_location,
@@ -31,4 +31,5 @@ class ReservationResource extends JsonResource
             'updated_at' => $this->updated_at,
         ];
     }
+
 }

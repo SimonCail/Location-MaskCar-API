@@ -25,8 +25,8 @@ class Location extends Model
      */
     protected $fillable = [
         'liste_location',
-        'date_debut_location',
-        'date_fin_location',
+        'debut_location',
+        'fin_location',
         'etat_location',
         'prix_location',
         'client_id',
@@ -43,8 +43,10 @@ class Location extends Model
      * @var array<string, string>
      */
     protected $casts = [
-        'date_debut_location' => 'datetime',
-        'date_fin_location' => 'datetime',
+        'liste_location' => 'array',
+        'prix_location' => 'float',
+        'debut_location' => 'datetime',
+        'fin_location' => 'datetime',
     ];
 
     /**
