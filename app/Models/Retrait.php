@@ -14,7 +14,6 @@ class Retrait extends Model
         'etat_interieur',
         'commentaire',
         'voiture_id',
-        'location_id',
         'client_id',
     ];
 
