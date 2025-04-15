@@ -55,7 +55,7 @@ class ReservationRepository implements ReservationRepositoryInterface
     public function getLocationById(int $id): Location
     {
         try {
-            return Location::with(['client', 'voiture', 'garantie', 'avenant', 'retour', 'retrait'])->findOrFail($id);
+            return Location::findOrFail($id);
         } catch (ModelNotFoundException $e) {
             throw new Exception('Location non trouvée', 404);
         }
@@ -86,12 +86,12 @@ class ReservationRepository implements ReservationRepositoryInterface
 
     public function getLocationsByClient(int $clientId): Collection
     {
-        return Location::with(['voiture', 'garantie', 'avenant', 'retour', 'retrait'])->where('client_id', $clientId)->get();
+        return Location::where('client_id', $clientId)->get();
     }
 
     public function getLocationsByVoiture(int $voitureId): Collection
     {
-        return Location::with(['client', 'garantie', 'avenant', 'retour', 'retrait'])->where('voiture_id', $voitureId)->get();
+        return Location::where('voiture_id', $voitureId)->get();
     }
 
     public function retraitVehicule(int $id): Location
@@ -118,6 +118,7 @@ class ReservationRepository implements ReservationRepositoryInterface
 
     public function getLocationsByAgence(int $agenceId): Collection
     {
-        return Location::with(['client', 'voiture', 'garantie', 'avenant', 'retour', 'retrait'])->where('agence_id', $agenceId)->get();
+        $voitureIds = Voiture::where('agence_id', $agenceId)->pluck('id');
+        return Location::whereIn('voiture_id', $voitureIds)->get();
     }
 }
