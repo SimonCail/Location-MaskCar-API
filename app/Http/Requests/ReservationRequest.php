@@ -22,7 +22,7 @@ class ReservationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'liste_locations' => 'required|array',
+            'liste_location' => 'required|array',
             'debut_location' => 'required|date',
             'fin_location' => 'required|date|after:debut_location',
             'etat_location' => 'required|',

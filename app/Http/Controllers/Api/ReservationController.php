@@ -1,0 +1,147 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Requests\ReservationRequest;
+use App\Http\Resources\ReservationResource;
+use App\Repositories\ReservationRepositoryInterface;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+class ReservationController extends BaseController
+{
+    protected ReservationRepositoryInterface $reservationRepo;
+
+    public function __construct(ReservationRepositoryInterface $reservationRepo)
+    {
+        $this->reservationRepo = $reservationRepo;
+    }
+
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Request $request): JsonResponse
+    {
+        $collection = $this->reservationRepo->getAllLocations($request->only(['client_id', 'voiture_id', 'date_debut', 'date_fin']));
+        $success = ['reservations' => ReservationResource::collection($collection)];
+        return $this->sendResponse($success, 'Reservations retrieved successfully');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(ReservationRequest $request): JsonResponse
+    {
+        try {
+            $reservation = $this->reservationRepo->createLocation($request->all());
+        } catch (\Exception $e) {
+            return $this->sendError('Reservation not created', ['error' => $e->getMessage()], 500);
+        }
+        $success = ['reservation' => new ReservationResource($reservation)];
+        return $this->sendResponse($success, 'Reservation created successfully');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(int $id): JsonResponse
+    {
+        try {
+            $reservation = $this->reservationRepo->getLocationById($id);
+        } catch (\Exception $e) {
+            return $this->sendError($e->getMessage(), [], $e->getCode() ?: 404);
+        }
+
+        $data = ['reservation' => new ReservationResource($reservation)];
+        return $this->sendResponse($data, 'Reservation retrieved successfully');
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, int $id): JsonResponse
+    {
+        try {
+            $reservation = $this->reservationRepo->updateLocation($id, $request->all());
+        } catch (\Exception $e) {
+            return $this->sendError('Reservation not updated', ['error' => $e->getMessage()], 500);
+        }
+
+        $success = ['reservation' => new ReservationResource($reservation)];
+        return $this->sendResponse($success, 'Reservation updated successfully');
+    }
+
+    /**
+     * Cancel the specified reservation.
+     */
+    public function cancel(int $id): JsonResponse
+    {
+        try {
+            $this->reservationRepo->cancelLocation($id);
+        } catch (\Exception $e) {
+            return $this->sendError('Reservation not canceled', ['error' => $e->getMessage()], 500);
+        }
+
+        return $this->sendResponse([], 'Reservation canceled successfully');
+    }
+
+    /**
+     * Retrieve reservations by client ID.
+     */
+    public function getByClient(int $clientId): JsonResponse
+    {
+        $collection = $this->reservationRepo->getLocationsByClient($clientId);
+        $success = ['reservations' => ReservationResource::collection($collection)];
+        return $this->sendResponse($success, 'Reservations retrieved successfully');
+    }
+
+    /**
+     * Retrieve reservations by agency ID.
+     */
+    public function getByAgence(int $agenceId): JsonResponse
+    {
+        $collection = $this->reservationRepo->getLocationsByAgence($agenceId);
+        $success = ['reservations' => ReservationResource::collection($collection)];
+        return $this->sendResponse($success, 'Reservations retrieved successfully');
+    }
+
+    /**
+     * Retrieve reservations by vehicle ID.
+     */
+    public function getByVoiture(int $voitureId): JsonResponse
+    {
+        $collection = $this->reservationRepo->getLocationsByVoiture($voitureId);
+        $success = ['reservations' => ReservationResource::collection($collection)];
+        return $this->sendResponse($success, 'Reservations retrieved successfully');
+    }
+
+    /**
+     * Handle vehicle withdrawal for a reservation.
+     */
+    public function retrait(int $id): JsonResponse
+    {
+        try {
+            $reservation = $this->reservationRepo->retraitVehicule($id);
+        } catch (\Exception $e) {
+            return $this->sendError('Vehicle withdrawal failed', ['error' => $e->getMessage()], 500);
+        }
+
+        $success = ['reservation' => new ReservationResource($reservation)];
+        return $this->sendResponse($success, 'Vehicle withdrawal recorded successfully');
+    }
+
+    /**
+     * Handle vehicle return for a reservation.
+     */
+    public function retour(int $id): JsonResponse
+    {
+        try {
+            $reservation = $this->reservationRepo->retourVehicule($id);
+        } catch (\Exception $e) {
+            return $this->sendError('Vehicle return failed', ['error' => $e->getMessage()], 500);
+        }
+
+        $success = ['reservation' => new ReservationResource($reservation)];
+        return $this->sendResponse($success, 'Vehicle return recorded successfully');
+    }
+}

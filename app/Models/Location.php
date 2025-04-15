@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Location extends Model
 {
@@ -25,16 +27,15 @@ class Location extends Model
      */
     protected $fillable = [
         'liste_location',
-        'date_debut_location',
-        'date_fin_location',
+        'debut_location',
+        'fin_location',
         'etat_location',
         'prix_location',
         'client_id',
         'voiture_id',
         'garantie_id',
         'avenant_id',
-        'retour_id',
-        'retrait_id',
+        'retrait_id'
     ];
 
     /**
@@ -43,8 +44,10 @@ class Location extends Model
      * @var array<string, string>
      */
     protected $casts = [
-        'date_debut_location' => 'datetime',
-        'date_fin_location' => 'datetime',
+        'liste_location' => 'array',
+        'prix_location' => 'float',
+        'debut_location' => 'datetime',
+        'fin_location' => 'datetime',
     ];
 
     /**
@@ -82,17 +85,17 @@ class Location extends Model
     /**
      * Obtenir le retour associé à la location.
      */
-    public function retour(): BelongsTo
+    public function retour(): HasOne
     {
-        return $this->belongsTo(Retour::class, 'retour_id');
+        return $this->hasOne(Retour::class, 'retour_id');
     }
 
     /**
      * Obtenir le retrait associé à la location.
      */
-    public function retrait(): BelongsTo
+    public function retrait(): HasOne
     {
-        return $this->belongsTo(Retrait::class, 'retrait_id');
+        return $this->hasOne(Retrait::class, 'retrait_id');
     }
 
     /**

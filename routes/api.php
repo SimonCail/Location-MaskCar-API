@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\CategorieController;
 use App\Http\Controllers\Api\ClientController;
 use App\Http\Controllers\Api\GarantieController;
 use App\Http\Controllers\Api\OptionController;
+use App\Http\Controllers\Api\ReservationController;
 use App\Http\Controllers\Api\VoitureController;
 use Illuminate\Support\Facades\Route;
 
@@ -40,7 +41,7 @@ Route::prefix('voitures')->middleware('auth:sanctum')->group(function () {
     Route::get('/agence/{id}', [VoitureController::class, 'getByAgence'])->name('voitures.agence');
 });
 
-/*
+
 Route::prefix('reservations')->middleware('auth:sanctum')->group(function () {
     Route::post('/', [ReservationController::class, 'store'])->name('reservations.store');
     Route::get('/', [ReservationController::class, 'index'])->name('reservations.index');
@@ -50,10 +51,10 @@ Route::prefix('reservations')->middleware('auth:sanctum')->group(function () {
     Route::get('/{id}', [ReservationController::class, 'show'])->name('reservations.show');
     Route::put('/{id}', [ReservationController::class, 'update'])->name('reservations.update');
     Route::get('/annule/{id}', [ReservationController::class, 'cancel'])->name('reservations.cancel');
-    Route::post('/{id}/retrait', [ReservationController::class, 'retrait'])->name('reservations.retrait');
-    Route::post('/{id}/retour', [ReservationController::class, 'retour'])->name('reservations.retour');
+    Route::get('/{id}/retrait', [ReservationController::class, 'retrait'])->name('reservations.retrait');
+    Route::get('/{id}/retour', [ReservationController::class, 'retour'])->name('reservations.retour');
 });
-*/
+
 
 Route::prefix('categories')->group(function () {
     Route::get('/', [CategorieController::class, 'index']);

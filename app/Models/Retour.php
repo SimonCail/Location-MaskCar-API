@@ -19,6 +19,8 @@ class Retour extends Model
     ];
 
     protected $table = 'retours';
+
+
     public function voiture()
     {
         return $this->belongsTo(Voiture::class, 'voiture_id');
