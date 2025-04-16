@@ -19,7 +19,6 @@ class ReservationResource extends JsonResource
             'liste_location' => $this->liste_location,
             'debut_location' => $this->debut_location,
             'fin_location' => $this->fin_location,
-            'etat_location' => $this->etat_location,
             'prix_location' => $this->prix_location,
             'client' => new ClientResource($this->client),
             'voiture' => new VoitureResource($this->voiture),

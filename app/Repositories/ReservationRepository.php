@@ -34,20 +34,6 @@ class ReservationRepository implements ReservationRepositoryInterface
         if (!$voiture) {
             throw new Exception('Voiture non trouvée', 404);
         }
-
-        $retrait = Retrait::create([
-            'date_retrait' => $data['debut_location'],
-            'kilometrage' => $voiture->kilometrage,
-            'niveau_essence' => "Plein",
-            'etat_exterieur' => "Bon",
-            'etat_interieur' => "Bon",
-            'commentaire' => "Aucun",
-            'voiture_id' => $id_voiture,
-            'client_id' => $data['client_id'],
-        ]);
-
-        $data['retrait_id'] = $retrait->id;
-
         return Location::create($data);
     }
 
