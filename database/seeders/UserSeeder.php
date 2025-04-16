@@ -19,7 +19,7 @@ class UserSeeder extends Seeder
             'nom' => 'Robert',
             'prenom' => 'Duchmol',
             'email' => 'robert.duchmol@domain.fr',
-            'password' => Hash::make('GrosSecret'),
+            'password' => Hash::make('GrosSecret123'),
             'role' => Role::ADMIN,
         ])->create();
 
