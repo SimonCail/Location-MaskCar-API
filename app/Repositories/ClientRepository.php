@@ -11,7 +11,7 @@ class ClientRepository implements ClientRepositoryInterface
 
     public function getAllClients(array $params = []): \Illuminate\Support\Collection
     {
-        $query = Client::query();
+        $query = Client::with('user');
 
         if (isset($params['sort'])) {
             $query->orderBy($params['sort'], $params['order'] ?? 'asc');
