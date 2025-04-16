@@ -80,12 +80,32 @@ class ReservationRepository implements ReservationRepositoryInterface
         return Location::where('voiture_id', $voitureId)->get();
     }
 
-    public function retraitVehicule(int $id): Location
+    public function retraitVehicule(int $id, array $data): Retrait
     {
         try {
             $location = Location::findOrFail($id);
-            $location->update(['etat_location' => 'en cours']);
-            return $location;
+            $voiture_location = $location->voiture;
+            $id_client = $location->client_id;
+
+            $retrait = Retrait::create([
+                'voiture_id' => $voiture_location->id,
+                'client_id' => $id_client,
+                'date_retrait' => $data['date_retrait'],
+                'kilometrage' => $data['kilometrage'],
+                'niveau_essence' => $data['niveau_essence'],
+                'etat_exterieur' => $data['etat_exterieur'],
+                'etat_interieur' => $data['etat_interieur'],
+                'commentaire' => $data['commentaire'],
+            ]);
+
+
+            $location->update(['etat_location' => 'En cours']);
+
+            $location->retrait_id = $retrait->id;
+
+            $location->save();
+
+            return $retrait;
         } catch (ModelNotFoundException $e) {
             throw new Exception('Location non trouvée pour le retrait du véhicule', 404);
         }
