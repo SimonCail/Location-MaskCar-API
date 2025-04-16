@@ -25,7 +25,6 @@ class ReservationRequest extends FormRequest
             'liste_location' => 'required|array',
             'debut_location' => 'required|date',
             'fin_location' => 'required|date|after:debut_location',
-            'etat_location' => 'required|',
             'prix_location' => 'required|numeric',
         ];
     }
