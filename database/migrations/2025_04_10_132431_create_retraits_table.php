@@ -18,7 +18,7 @@ return new class extends Migration
         Schema::create('retraits', function (Blueprint $table) {
             $table->id();
             $table->date('date_retrait');
-            $table->unsignedInteger('kilometrage');
+            $table->integer('kilometrage');
             $table->enum('niveau_essence' , ['Faible', 'Moyen', 'Plein']);
             $table->string('etat_exterieur');
             $table->string('etat_interieur');

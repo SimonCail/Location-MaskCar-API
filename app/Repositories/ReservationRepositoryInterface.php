@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Models\Location;
+use App\Models\Retrait;
 use Illuminate\Support\Collection;
 
 interface ReservationRepositoryInterface
@@ -77,7 +78,7 @@ interface ReservationRepositoryInterface
      * @param int $id
      * @return Location
      */
-    public function retraitVehicule(int $id): Location;
+    public function retraitVehicule(int $id, array $data): Retrait;
 
     /**
      * Enregistre le retour du véhicule (fin location).
