@@ -17,13 +17,12 @@ return new class extends Migration
         Schema::create('retours', function (Blueprint $table) {
             $table->id();
             $table->date('date_retour');
-            $table->unsignedInteger('kilometrage');
+            $table->integer('kilometrage');
             $table->enum('niveau_essence' , ['Faible', 'Moyen', 'Plein']);
             $table->string('etat_exterieur');
             $table->string('etat_interieur');
             $table->string('commentaire');
             $table->foreignIdFor(Voiture::class)->constrained()->onDelete('cascade');
-            $table->foreignIdFor(Location::class)->constrained()->onDelete('cascade');
             $table->foreignIdFor(Client::class)->constrained()->onDelete('cascade');
             $table->timestamps();
         });

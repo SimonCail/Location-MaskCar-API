@@ -27,6 +27,7 @@ return new class extends Migration
             $table->foreignIdFor(Client::class)->constrained()->onDelete('cascade');
             $table->foreignIdFor(Voiture::class)->constrained()->onDelete('cascade');
             $table->foreignIdFor(Retrait::class)->nullable()->constrained()->onDelete('cascade');
+            $table->foreignIdFor(Retour::class)->nullable()->constrained()->onDelete('cascade');
             $table->foreignIdFor(Garantie::class)->nullable()->constrained()->onDelete('cascade');
             $table->foreignIdFor(Avenant::class)->nullable()->constrained()->onDelete('cascade');
             $table->timestamps();
