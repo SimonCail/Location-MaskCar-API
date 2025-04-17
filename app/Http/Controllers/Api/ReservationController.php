@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Requests\ReservationRequest;
 use App\Http\Requests\RetraitRequest;
 use App\Http\Resources\ReservationResource;
+use App\Http\Resources\RetourResource;
 use App\Http\Resources\RetraitResource;
 use App\Models\Retrait;
 use App\Repositories\ReservationRepositoryInterface;
@@ -136,7 +137,7 @@ class ReservationController extends BaseController
     /**
      * Handle vehicle return for a reservation.
      */
-    public function retour(int $id): JsonResponse
+    public function retour(int $id, array $data): JsonResponse
     {
         try {
             $reservation = $this->reservationRepo->retourVehicule($id);
@@ -144,7 +145,7 @@ class ReservationController extends BaseController
             return $this->sendError('Vehicle return failed', ['error' => $e->getMessage()], 500);
         }
 
-        $success = ['reservation' => new ReservationResource($reservation)];
+        $success = ['reservation' => new RetourResource($reservation)];
         return $this->sendResponse($success, 'Vehicle return recorded successfully');
     }
 }
