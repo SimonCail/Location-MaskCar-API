@@ -14,7 +14,6 @@ class Retour extends Model
         'etat_interieur',
         'commentaire',
         'voiture_id',
-        'location_id',
         'client_id',
     ];
 
@@ -25,10 +24,12 @@ class Retour extends Model
     {
         return $this->belongsTo(Voiture::class, 'voiture_id');
     }
+
     public function location()
     {
         return $this->belongsTo(Location::class, 'location_id');
     }
+
     public function client()
     {
         return $this->belongsTo(Client::class, 'client_id');
