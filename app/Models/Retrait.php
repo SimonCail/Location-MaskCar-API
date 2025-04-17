@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Retrait extends Model
 {
@@ -19,17 +20,17 @@ class Retrait extends Model
 
     protected $table = 'retraits';
 
-    public function voiture()
+    public function voiture(): BelongsTo
     {
         return $this->belongsTo(Voiture::class, 'voiture_id');
     }
 
-    public function location()
+    public function location(): BelongsTo
     {
         return $this->belongsTo(Location::class, 'location_id');
     }
 
-    public function client()
+    public function client(): BelongsTo
     {
         return $this->belongsTo(Client::class, 'client_id');
     }

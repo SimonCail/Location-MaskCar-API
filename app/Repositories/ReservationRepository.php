@@ -2,7 +2,10 @@
 
 namespace App\Repositories;
 
+use App\Http\Requests\RetourRequest;
+use App\Http\Resources\RetourResource;
 use App\Models\Location;
+use App\Models\Retour;
 use App\Models\Retrait;
 use App\Models\Voiture;
 use Exception;
@@ -111,12 +114,30 @@ class ReservationRepository implements ReservationRepositoryInterface
         }
     }
 
-    public function retourVehicule(int $id): Location
+    public function retourVehicule(int $id, array $data): Retour
     {
         try {
             $location = Location::findOrFail($id);
             $location->update(['etat_location' => 'terminée']);
-            return $location;
+            $voiture_location = $location->voiture;
+            $id_client = $location->client_id;
+
+            $retour = Retour::create([
+                'voiture_id' => $voiture_location->id,
+                'client_id' => $id_client,
+                'date_retour' => $data['date_retour'],
+                'kilometrage' => $data['kilometrage'],
+                'niveau_essence' => $data['niveau_essence'],
+                'etat_exterieur' => $data['etat_exterieur'],
+                'etat_interieur' => $data['etat_interieur'],
+                'commentaire' => $data['commentaire'],
+            ]);
+
+            $location->retour_id = $retour->id;
+
+            $location->save();
+
+            return $retour;
         } catch (ModelNotFoundException $e) {
             throw new Exception('Location non trouvée pour le retour du véhicule', 404);
         }

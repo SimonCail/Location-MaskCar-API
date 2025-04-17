@@ -23,7 +23,6 @@ class RetourResource extends JsonResource
             'etat_interieur' => $this->etat_interieur,
             'commentaire' => $this->commentaire,
             'voiture' => new VoitureResource($this->voiture),
-            'location' => new ReservationResource($this->location),
             'client' => new ClientResource($this->client),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
