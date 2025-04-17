@@ -3,7 +3,12 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Requests\ReservationRequest;
+use App\Http\Requests\RetourRequest;
+use App\Http\Requests\RetraitRequest;
 use App\Http\Resources\ReservationResource;
+use App\Http\Resources\RetourResource;
+use App\Http\Resources\RetraitResource;
+use App\Models\Retrait;
 use App\Repositories\ReservationRepositoryInterface;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -118,30 +123,30 @@ class ReservationController extends BaseController
     /**
      * Handle vehicle withdrawal for a reservation.
      */
-    public function retrait(int $id): JsonResponse
+    public function retrait(int $id, RetraitRequest $request): JsonResponse
     {
         try {
-            $reservation = $this->reservationRepo->retraitVehicule($id);
+            $retrait = $this->reservationRepo->retraitVehicule($id, $request->all());
         } catch (\Exception $e) {
             return $this->sendError('Vehicle withdrawal failed', ['error' => $e->getMessage()], 500);
         }
 
-        $success = ['reservation' => new ReservationResource($reservation)];
+        $success = ['retrait' => new RetraitResource($retrait)];
         return $this->sendResponse($success, 'Vehicle withdrawal recorded successfully');
     }
 
     /**
      * Handle vehicle return for a reservation.
      */
-    public function retour(int $id): JsonResponse
+    public function retour(int $id, RetourRequest $request): JsonResponse
     {
         try {
-            $reservation = $this->reservationRepo->retourVehicule($id);
+            $reservation = $this->reservationRepo->retourVehicule($id, $request->all());
         } catch (\Exception $e) {
             return $this->sendError('Vehicle return failed', ['error' => $e->getMessage()], 500);
         }
 
-        $success = ['reservation' => new ReservationResource($reservation)];
+        $success = ['retour' => new RetourResource($reservation)];
         return $this->sendResponse($success, 'Vehicle return recorded successfully');
     }
 }

@@ -26,7 +26,7 @@ class ClientResource extends JsonResource
             'num_rue_client' => $this->num_rue_client,
             'email_client' => $this->email_client,
             'date_naissance_client' => $this->date_naissance_client,
-            'user' => new UserResource($this->whenLoaded('user')),
+            'user' => new UserResource($this->user),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];
