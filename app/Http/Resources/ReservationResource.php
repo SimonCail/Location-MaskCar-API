@@ -16,13 +16,12 @@ class ReservationResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'liste_location_location' => $this->liste_location_location,
+            'liste_location' => $this->liste_location,
             'debut_location' => $this->debut_location,
             'fin_location' => $this->fin_location,
-            'etat_location' => $this->etat_location,
             'prix_location' => $this->prix_location,
-            'client_id' => $this->client_id,
-            'voiture_id' => $this->voiture_id,
+            'client' => new ClientResource($this->client),
+            'voiture' => new VoitureResource($this->voiture),
             'garantie_id' => $this->garantie_id,
             'avenant_id' => $this->avenant_id,
             'retour_id' => $this->retour_id,
@@ -31,4 +30,5 @@ class ReservationResource extends JsonResource
             'updated_at' => $this->updated_at,
         ];
     }
+
 }

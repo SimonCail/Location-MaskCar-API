@@ -1,0 +1,130 @@
+<?php
+
+namespace App\Repositories;
+
+use App\Models\Location;
+use App\Models\Retrait;
+use App\Models\Voiture;
+use Exception;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
+
+class ReservationRepository implements ReservationRepositoryInterface
+{
+    public function getAllLocations(array $params = []): Collection
+    {
+        $query = Location::query();
+        if (!empty($params['client_id'])) {
+            $query->where('client_id', $params['client_id']);
+        }
+        if (!empty($params['voiture_id'])) {
+            $query->where('voiture_id', $params['voiture_id']);
+        }
+        if (!empty($params['date_debut']) && !empty($params['date_fin'])) {
+            $query->whereBetween('debut_location', [$params['date_debut'], $params['date_fin']]);
+        }
+        return $query->get();
+    }
+
+    public function createLocation(array $data): Location
+    {
+        $id_voiture = $data['voiture_id'];
+        $voiture = Voiture::find($id_voiture);
+        if (!$voiture) {
+            throw new Exception('Voiture non trouvée', 404);
+        }
+        return Location::create($data);
+    }
+
+
+    public function getLocationById(int $id): Location
+    {
+        try {
+            return Location::findOrFail($id);
+        } catch (ModelNotFoundException $e) {
+            throw new Exception('Location non trouvée', 404);
+        }
+    }
+
+    public function updateLocation(int $id, array $data): Location
+    {
+        try {
+            $location = Location::findOrFail($id);
+            $location->update($data);
+            return $location;
+        } catch (ModelNotFoundException $e) {
+            throw new Exception('Location non trouvée', 404);
+        } catch (Exception $e) {
+            throw new Exception('Erreur lors de la mise à jour de la location', 500);
+        }
+    }
+
+    public function cancelLocation(int $id): void
+    {
+        try {
+            $location = Location::findOrFail($id);
+            $location->update(['etat_location' => 'annulée']);
+        } catch (ModelNotFoundException $e) {
+            throw new Exception('Location non trouvée', 404);
+        }
+    }
+
+    public function getLocationsByClient(int $clientId): Collection
+    {
+        return Location::where('client_id', $clientId)->get();
+    }
+
+    public function getLocationsByVoiture(int $voitureId): Collection
+    {
+        return Location::where('voiture_id', $voitureId)->get();
+    }
+
+    public function retraitVehicule(int $id, array $data): Retrait
+    {
+        try {
+            $location = Location::findOrFail($id);
+            $voiture_location = $location->voiture;
+            $id_client = $location->client_id;
+
+            $retrait = Retrait::create([
+                'voiture_id' => $voiture_location->id,
+                'client_id' => $id_client,
+                'date_retrait' => $data['date_retrait'],
+                'kilometrage' => $data['kilometrage'],
+                'niveau_essence' => $data['niveau_essence'],
+                'etat_exterieur' => $data['etat_exterieur'],
+                'etat_interieur' => $data['etat_interieur'],
+                'commentaire' => $data['commentaire'],
+            ]);
+
+
+            $location->update(['etat_location' => 'En cours']);
+
+            $location->retrait_id = $retrait->id;
+
+            $location->save();
+
+            return $retrait;
+        } catch (ModelNotFoundException $e) {
+            throw new Exception('Location non trouvée pour le retrait du véhicule', 404);
+        }
+    }
+
+    public function retourVehicule(int $id): Location
+    {
+        try {
+            $location = Location::findOrFail($id);
+            $location->update(['etat_location' => 'terminée']);
+            return $location;
+        } catch (ModelNotFoundException $e) {
+            throw new Exception('Location non trouvée pour le retour du véhicule', 404);
+        }
+    }
+
+    public function getLocationsByAgence(int $agenceId): Collection
+    {
+        $voitureIds = Voiture::where('agence_id', $agenceId)->pluck('id');
+        return Location::whereIn('voiture_id', $voitureIds)->get();
+    }
+}

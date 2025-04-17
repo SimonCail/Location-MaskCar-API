@@ -22,9 +22,8 @@ class RetraitResource extends JsonResource
             'etat_exterieur' => $this->etat_exterieur,
             'etat_interieur' => $this->etat_interieur,
             'commentaire' => $this->commentaire,
-            'user' => new UserResource($this->user),
+            'client_id' => new ClientResource($this->client),
             'voiture' => new VoitureResource($this->voiture),
-            'location' => new ReservationResource($this->location),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];
