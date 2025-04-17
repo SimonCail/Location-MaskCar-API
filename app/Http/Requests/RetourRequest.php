@@ -30,4 +30,20 @@ class RetourRequest extends FormRequest
             'commentaire' => 'nullable|string',
         ];
     }
+
+    /**
+     * Get the error messages for the defined validation rules.
+     *
+     * @return array<string, string>
+     */
+    public function messages()
+    {
+        return [
+            'required' => 'Le champ :attribute est obligatoire.',
+            'array' => 'Le champ :attribute doit être un tableau.',
+            'date' => 'Le champ :attribute doit être une date valide.',
+            'after' => 'Le champ :attribute doit être après le champ :other.',
+            'numeric' => 'Le champ :attribute doit être un nombre.',
+        ];
+    }
 }
