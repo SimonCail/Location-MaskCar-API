@@ -1,5 +1,6 @@
 <?php
 
+use App\Enum\NiveauEssence;
 use App\Models\Client;
 use App\Models\Location;
 use App\Models\User;
@@ -19,7 +20,7 @@ return new class extends Migration
             $table->id();
             $table->date('date_retrait');
             $table->integer('kilometrage');
-            $table->enum('niveau_essence' , ['Faible', 'Moyen', 'Plein']);
+            $table->enum('niveau_essence' , array_column(NiveauEssence::cases(), 'value'));
             $table->string('etat_exterieur');
             $table->string('etat_interieur');
             $table->string('commentaire');
