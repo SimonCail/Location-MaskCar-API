@@ -120,9 +120,14 @@ class AuthController extends BaseController
      * @return JsonResponse The response containing the authenticated user's information.
      */
     public function refresh() {
-        $success['token'] = Auth::user()->createToken('auth_token')->plainTextToken;
-        $success['token_type'] = 'Bearer';
-        $success['user'] = Auth::user();
-        return $this->sendResponse($success, 'User token refresh information.');
+        if (!Auth::check()) {
+            return response()->json(['error' => 'Unauthorized'], 401);
+        }
+        $user = Auth::user();
+        $success['token'] = $user->createToken('auth_token')->plainTextToken;
+        $success['token_type'] = 'Bearer';  // Type de token
+        $success['user'] = $user;
+        return response()->json($success);
     }
+
 }
