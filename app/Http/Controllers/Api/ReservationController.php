@@ -50,13 +50,13 @@ class ReservationController extends BaseController
             $filename = 'facture_' . $reservation->id . '_' . time() . '.pdf';
             $path = 'factures/' . $filename;
 
-            if(!Storage::put($filename, $dompdf->output())) {
+            if(!Storage::put('factures/' . $filename, $dompdf->output())) {
                 throw new \Exception('Failed to save PDF file.');
             }
 
             $reservation->document()->create([
                 'type_document' => 'facture',
-                'lien_document' => $path,
+                'lien_document_pdf' => $path,
                 'location_id' => $reservation->id,
             ]);
 

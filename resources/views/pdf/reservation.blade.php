@@ -59,7 +59,7 @@
 </head>
 <body>
 <div class="header">
-    <div class="logo">CAR RENTAL</div>
+    <div class="logo">MaskCar</div>
     <div>Service de location de voitures</div>
 </div>
 
@@ -70,7 +70,7 @@
 
 <div class="client-info">
     <h3>Informations client</h3>
-    <p><strong>Nom:</strong> {{ $reservation->client->nom ?? 'N/A' }} {{ $reservation->client->prenom ?? 'N/A' }}</p>
+    <p><strong>Nom:</strong> {{ $reservation->client->nom_client ?? 'N/A' }} {{ $reservation->client->prenom_client ?? 'N/A' }}</p>
     <p><strong>Adresse:</strong> {{ $reservation->client->facturation->num_rue_facturations ?? 'N/A' }} {{ $reservation->client->facturation->nom_rue_facturations ?? 'N/A' }},
         {{ $reservation->client->facturation->code_postal_facturations ?? 'N/A' }} {{ $reservation->client->facturation->ville_facturations ?? 'N/A' }}</p>
     <p><strong>Email:</strong> {{ $reservation->client->email_client ?? 'N/A' }}</p>
@@ -91,11 +91,17 @@
     <thead>
     <tr>
         <th>Description</th>
+        <th>Prix Unitaire</th>
+        <th>Quantité</th>
+        <th>Total</th>
     </tr>
     </thead>
     <tbody>
     <tr>
         <td>Location {{ $reservation->voiture->marque ?? 'N/A' }} {{ $reservation->voiture->modele ?? 'N/A' }}</td>
+        <td>{{ number_format($reservation->prix_location / (new DateTime($reservation->debut_location))->diff(new DateTime($reservation->fin_location))->days, 2, ',', ' ') }} €</td>
+        <td>{{ (new DateTime($reservation->debut_location))->diff(new DateTime($reservation->fin_location))->days }}</td>
+        <td>{{ number_format($reservation->prix_location, 2, ',', ' ') }} €</td>
     </tr>
     @if($reservation->garantie)
         <tr>
