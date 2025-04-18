@@ -1,5 +1,7 @@
 <?php
 
+use App\Enum\EtatExterieurInterieur;
+use App\Enum\NiveauEssence;
 use App\Models\Client;
 use App\Models\Location;
 use App\Models\Voiture;
@@ -18,9 +20,9 @@ return new class extends Migration
             $table->id();
             $table->date('date_retour');
             $table->integer('kilometrage');
-            $table->enum('niveau_essence' , ['Faible', 'Moyen', 'Plein']);
-            $table->string('etat_exterieur');
-            $table->string('etat_interieur');
+            $table->enum('niveau_essence' , array_column(NiveauEssence::cases(), 'value'));
+            $table->string('etat_exterieur', array_column(EtatExterieurInterieur::cases(), 'value'));
+            $table->string('etat_interieur', array_column(EtatExterieurInterieur::cases(), 'value'));
             $table->string('commentaire');
             $table->foreignIdFor(Voiture::class)->constrained()->onDelete('cascade');
             $table->foreignIdFor(Client::class)->constrained()->onDelete('cascade');
