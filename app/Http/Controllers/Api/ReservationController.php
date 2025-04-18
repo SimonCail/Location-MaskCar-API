@@ -60,6 +60,16 @@ class ReservationController extends BaseController
                 'location_id' => $reservation->id,
             ]);
 
+            if ($reservation->client && $reservation->client->email_client) {
+                \Mail::send('emails.reservation', ['reservation' => $reservation], function ($message) use ($reservation, $dompdf, $filename) {
+                    $message->to($reservation->client->email_client)
+                        ->subject('Confirmation de votre réservation #' . $reservation->id)
+                        ->attachData($dompdf->output(), $filename, [
+                            'mime' => 'application/pdf',
+                        ]);
+                });
+            }
+
         } catch (\Exception $e) {
             return $this->sendError('Reservation not created', ['error' => $e->getMessage()], 500);
         }
