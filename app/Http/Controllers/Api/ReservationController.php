@@ -10,8 +10,10 @@ use App\Http\Resources\RetourResource;
 use App\Http\Resources\RetraitResource;
 use App\Models\Retrait;
 use App\Repositories\ReservationRepositoryInterface;
+use Dompdf\Dompdf;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ReservationController extends BaseController
 {
@@ -39,6 +41,25 @@ class ReservationController extends BaseController
     {
         try {
             $reservation = $this->reservationRepo->createLocation($request->all());
+
+            $dompdf = new Dompdf();
+            $dompdf->loadHtml(view('pdf.reservation', ['reservation' => $reservation]));
+            $dompdf->setPaper('A4', 'portrait');
+            $dompdf->render();
+
+            $filename = 'facture_' . $reservation->id . '_' . time() . '.pdf';
+            $path = 'factures/' . $filename;
+
+            if(!Storage::put($filename, $dompdf->output())) {
+                throw new \Exception('Failed to save PDF file.');
+            }
+
+            $reservation->document()->create([
+                'type_document' => 'facture',
+                'lien_document' => $path,
+                'location_id' => $reservation->id,
+            ]);
+
         } catch (\Exception $e) {
             return $this->sendError('Reservation not created', ['error' => $e->getMessage()], 500);
         }
