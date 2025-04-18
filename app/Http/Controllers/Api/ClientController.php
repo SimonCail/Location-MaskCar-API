@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ClientRequest;
 use App\Http\Resources\ClientResource;
-use App\Http\Resources\FactureResource;
+use App\Http\Resources\FacturationResource;
 use App\Http\Resources\PermisResource;
 use App\Models\Client;
 use App\Repositories\ClientRepositoryInterface;
@@ -94,8 +94,8 @@ class ClientController extends BaseController
             return $this->sendError('Facturation not created', ['error' => $e->getMessage()], 500);
         }
         $client = $this->clientRepo->getClientById($id);
-        $facture = $client->factures()->latest()->first();
-        $success = ['facture' => new FactureResource($facture)];
+        $facture = $client->facturations()->latest()->first();
+        $success = ['facture' => new FacturationResource($facture)];
         return $this->sendResponse($success, 'Facturation created successfully');
     }
 
@@ -132,8 +132,8 @@ class ClientController extends BaseController
             return $this->sendError('Facturation not updated', ['error' => $e->getMessage()], 500);
         }
         $client = $this->clientRepo->getClientById($id);
-        $facture = $client->factures()->latest()->first();
-        $success = ['facture' => new FactureResource($facture)];
+        $facture = $client->facturations()->latest()->first();
+        $success = ['facture' => new FacturationResource($facture)];
         return $this->sendResponse($success, 'Facturation updated successfully');
     }
 

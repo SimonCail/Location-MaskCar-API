@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Facture extends Model
+class Facturation extends Model
 {
     use HasFactory;
 
@@ -15,7 +15,7 @@ class Facture extends Model
      *
      * @var string
      */
-    protected $table = 'factures';
+    protected $table = 'facturations';
 
 
     /**
@@ -24,11 +24,11 @@ class Facture extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'nom_rue_facture',
-        'num_rue_facture',
-        'code_postal_facture',
-        'ville_facture',
-        'pays_facture',
+        'nom_rue_facturations',
+        'num_rue_facturations',
+        'code_postal_facturations',
+        'ville_facturations',
+        'pays_facturations',
         'client_id',
     ];
 
