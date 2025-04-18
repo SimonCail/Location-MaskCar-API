@@ -2,11 +2,10 @@
 
 namespace App\Mail;
 
-use App\Models\Location;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Mail\Attachment;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -16,18 +15,17 @@ class ReservationMail extends Mailable
     use Queueable, SerializesModels;
 
     public $reservation;
-    private $pdf;
-    private $filename;
+    public $path;
 
     /**
      * Create a new message instance.
      */
-    public function __construct(Location $reservation, $filename, $pdf)
+    public function __construct($reservation, $path)
     {
         $this->reservation = $reservation;
-        $this->filename = $filename;
-        $this->pdf = $pdf;
+        $this->path = $path;
     }
+
 
     /**
      * Get the message envelope.
@@ -35,7 +33,7 @@ class ReservationMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Reservation Confirmation',
+            subject: 'Reservation Mail',
         );
     }
 
@@ -45,7 +43,10 @@ class ReservationMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            markdown: 'emails.reservation',
+            view: 'emails.reservation',
+            with: [
+                'reservation' => $this->reservation,
+            ],
         );
     }
 
@@ -57,9 +58,7 @@ class ReservationMail extends Mailable
     public function attachments(): array
     {
         return [
-            Attachment::fromStorageDisk('public', $this->pdf)
-                ->as($this->filename)
-                ->withMime('application/pdf')
+            Attachment::fromStorageDisk('public', $this->path),
         ];
     }
 }

@@ -20,12 +20,12 @@ class Agence extends Model
 
     protected $table = 'agences';
 
-    public function voitures()
+    public function voitures(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Voiture::class, 'agence_id');
     }
 
-    public function avis()
+    public function avis(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Avis::class, 'agence_id');
     }

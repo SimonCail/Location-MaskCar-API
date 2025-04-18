@@ -63,11 +63,11 @@ class ReservationController extends BaseController
 
             if ($reservation->client && $reservation->client->email_client) {
                 Mail::to($reservation->client->email_client)
-                    ->send(new \App\Mail\ReservationMail($reservation, $dompdf->output(), $filename));
+                    ->send(new \App\Mail\ReservationMail($reservation, $path));
             }
 
         } catch (\Exception $e) {
-            return $this->sendError('Reservation not created', ['error' => $e->getMessage()], 500);
+            return $this->sendError('Reservation not created', ['error' => $e->getMessage() ], 500);
         }
         $success = ['reservation' => new ReservationResource($reservation)];
         return $this->sendResponse($success, 'Reservation created successfully');
