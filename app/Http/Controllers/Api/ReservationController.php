@@ -13,6 +13,7 @@ use App\Repositories\ReservationRepositoryInterface;
 use Dompdf\Dompdf;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
 class ReservationController extends BaseController
@@ -61,13 +62,8 @@ class ReservationController extends BaseController
             ]);
 
             if ($reservation->client && $reservation->client->email_client) {
-                \Mail::send('emails.reservation', ['reservation' => $reservation], function ($message) use ($reservation, $dompdf, $filename) {
-                    $message->to($reservation->client->email_client)
-                        ->subject('Confirmation de votre réservation #' . $reservation->id)
-                        ->attachData($dompdf->output(), $filename, [
-                            'mime' => 'application/pdf',
-                        ]);
-                });
+                Mail::to($reservation->client->email_client)
+                    ->send(new \App\Mail\ReservationMail($reservation, $dompdf->output(), $filename));
             }
 
         } catch (\Exception $e) {
