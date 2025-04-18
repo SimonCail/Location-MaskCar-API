@@ -10,8 +10,11 @@ use App\Http\Resources\RetourResource;
 use App\Http\Resources\RetraitResource;
 use App\Models\Retrait;
 use App\Repositories\ReservationRepositoryInterface;
+use Dompdf\Dompdf;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 
 class ReservationController extends BaseController
 {
@@ -39,8 +42,32 @@ class ReservationController extends BaseController
     {
         try {
             $reservation = $this->reservationRepo->createLocation($request->all());
+
+            $dompdf = new Dompdf();
+            $dompdf->loadHtml(view('pdf.reservation', ['reservation' => $reservation]));
+            $dompdf->setPaper('A4', 'portrait');
+            $dompdf->render();
+
+            $filename = 'facture_' . $reservation->id . '_' . time() . '.pdf';
+            $path = 'factures/' . $filename;
+
+            if(!Storage::put('factures/' . $filename, $dompdf->output())) {
+                throw new \Exception('Failed to save PDF file.');
+            }
+
+            $reservation->document()->create([
+                'type_document' => 'facture',
+                'lien_document_pdf' => $path,
+                'location_id' => $reservation->id,
+            ]);
+
+            if ($reservation->client && $reservation->client->email_client) {
+                Mail::to($reservation->client->email_client)
+                    ->send(new \App\Mail\ReservationMail($reservation, $path));
+            }
+
         } catch (\Exception $e) {
-            return $this->sendError('Reservation not created', ['error' => $e->getMessage()], 500);
+            return $this->sendError('Reservation not created', ['error' => $e->getMessage() ], 500);
         }
         $success = ['reservation' => new ReservationResource($reservation)];
         return $this->sendResponse($success, 'Reservation created successfully');

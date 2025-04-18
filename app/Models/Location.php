@@ -102,9 +102,9 @@ class Location extends Model
     /**
      * Obtenir le document associé à la location.
      */
-    public function document(): BelongsTo
+    public function document(): HasMany
     {
-        return $this->belongsTo(Document::class, 'document_id');
+        return $this->hasMany(Document::class);
     }
 
     /**
