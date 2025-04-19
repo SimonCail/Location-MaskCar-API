@@ -36,7 +36,8 @@ class Location extends Model
         'garantie_id',
         'avenant_id',
         'retrait_id',
-        'retour_id'
+        'retour_id',
+        'categorie_id'
     ];
 
     /**
@@ -113,5 +114,13 @@ class Location extends Model
     public function option(): BelongsTo
     {
         return $this->belongsTo(Option::class, 'option_id');
+    }
+
+    /**
+     * Obtenir la catégorie de la voiture associée à la location.
+     */
+    public function categorie(): BelongsTo
+    {
+        return $this->belongsTo(Categorie::class);
     }
 }

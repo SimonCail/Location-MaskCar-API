@@ -24,6 +24,7 @@ class ReservationResource extends JsonResource
             'client' => new ClientResource($this->client),
             'voiture' => new VoitureResource($this->voiture),
             'garantie' => new GarantieResource($this->garantie),
+            'categorie' => new CategorieResource($this->categorie),
             'avenant_id' => $this->avenant_id,
             'retour_id' => $this->retour_id,
             'retrait_id' => $this->retrait_id,

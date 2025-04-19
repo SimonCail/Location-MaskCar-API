@@ -32,11 +32,6 @@ class ReservationRepository implements ReservationRepositoryInterface
 
     public function createLocation(array $data): Location
     {
-        $id_voiture = $data['voiture_id'];
-        $voiture = Voiture::find($id_voiture);
-        if (!$voiture) {
-            throw new Exception('Voiture non trouvée', 404);
-        }
         return Location::create($data);
     }
 
@@ -87,11 +82,10 @@ class ReservationRepository implements ReservationRepositoryInterface
     {
         try {
             $location = Location::findOrFail($id);
-            $voiture_location = $location->voiture;
             $id_client = $location->client_id;
 
             $retrait = Retrait::create([
-                'voiture_id' => $voiture_location->id,
+                'voiture_id' => $data['voiture_id'],
                 'client_id' => $id_client,
                 'date_retrait' => $data['date_retrait'],
                 'kilometrage' => $data['kilometrage'],
@@ -119,11 +113,10 @@ class ReservationRepository implements ReservationRepositoryInterface
         try {
             $location = Location::findOrFail($id);
             $location->update(['etat_location' => 'terminée']);
-            $voiture_location = $location->voiture;
             $id_client = $location->client_id;
 
             $retour = Retour::create([
-                'voiture_id' => $voiture_location->id,
+                'voiture_id' => $data['voiture_id'],
                 'client_id' => $id_client,
                 'date_retour' => $data['date_retour'],
                 'kilometrage' => $data['kilometrage'],
