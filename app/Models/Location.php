@@ -34,6 +34,7 @@ class Location extends Model
         'client_id',
         'voiture_id',
         'garantie_id',
+        'agence_id',
         'avenant_id',
         'retrait_id',
         'retour_id',
@@ -122,5 +123,13 @@ class Location extends Model
     public function categorie(): BelongsTo
     {
         return $this->belongsTo(Categorie::class);
+    }
+
+    /**
+     * Obtenir l'agence associée à la location.
+     */
+    public function agence(): BelongsTo
+    {
+        return $this->belongsTo(Agence::class);
     }
 }
