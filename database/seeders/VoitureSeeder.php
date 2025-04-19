@@ -18,7 +18,7 @@ class VoitureSeeder extends Seeder
         $agenceIds = Agence::all()->pluck('id')->toArray();
         $categorieIds = Categorie::all()->pluck('id')->toArray();
 
-        for ($i = 0; $i < 10; $i++) {
+        for ($i = 0; $i < 200; $i++) {
             Voiture::factory()->create([
                 'agence_id' => $agenceIds[array_rand($agenceIds)],
                 'categorie_id' => $categorieIds[array_rand($categorieIds)],
