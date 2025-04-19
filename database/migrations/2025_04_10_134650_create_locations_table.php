@@ -25,7 +25,7 @@ return new class extends Migration
             $table->enum('etat_location', ['En cours', 'terminée' , 'annulée', 'Payée'])->default('Payée');
             $table->decimal('prix_location', 10, 2);
             $table->foreignIdFor(Client::class)->constrained()->onDelete('cascade');
-            $table->foreignIdFor(Voiture::class)->constrained()->onDelete('cascade');
+            $table->foreignIdFor(Voiture::class)->nullable()->constrained()->onDelete('cascade');
             $table->foreignIdFor(Retrait::class)->nullable()->constrained()->onDelete('cascade');
             $table->foreignIdFor(Retour::class)->nullable()->constrained()->onDelete('cascade');
             $table->foreignIdFor(Garantie::class)->nullable()->constrained()->onDelete('cascade');

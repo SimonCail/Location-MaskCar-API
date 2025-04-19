@@ -32,11 +32,6 @@ class ReservationRepository implements ReservationRepositoryInterface
 
     public function createLocation(array $data): Location
     {
-        $id_voiture = $data['voiture_id'];
-        $voiture = Voiture::find($id_voiture);
-        if (!$voiture) {
-            throw new Exception('Voiture non trouvée', 404);
-        }
         return Location::create($data);
     }
 
