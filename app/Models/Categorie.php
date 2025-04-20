@@ -20,4 +20,12 @@ class Categorie extends Model
     {
         return $this->hasMany(Voiture::class, 'categorie_id');
     }
+
+    /**
+     *  Donne le type de la catégorie
+     */
+    public function locations()
+    {
+        return $this->hasMany(Location::class);
+    }
 }

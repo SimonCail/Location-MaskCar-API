@@ -32,11 +32,6 @@ class ReservationRepository implements ReservationRepositoryInterface
 
     public function createLocation(array $data): Location
     {
-        $id_voiture = $data['voiture_id'];
-        $voiture = Voiture::find($id_voiture);
-        if (!$voiture) {
-            throw new Exception('Voiture non trouvée', 404);
-        }
         return Location::create($data);
     }
 
@@ -87,11 +82,10 @@ class ReservationRepository implements ReservationRepositoryInterface
     {
         try {
             $location = Location::findOrFail($id);
-            $voiture_location = $location->voiture;
             $id_client = $location->client_id;
 
             $retrait = Retrait::create([
-                'voiture_id' => $voiture_location->id,
+                'voiture_id' => $data['voiture_id'],
                 'client_id' => $id_client,
                 'date_retrait' => $data['date_retrait'],
                 'kilometrage' => $data['kilometrage'],
@@ -105,6 +99,7 @@ class ReservationRepository implements ReservationRepositoryInterface
             $location->update(['etat_location' => 'En cours']);
 
             $location->retrait_id = $retrait->id;
+            $location->voiture_id = $data['voiture_id'];
 
             $location->save();
 
@@ -119,11 +114,11 @@ class ReservationRepository implements ReservationRepositoryInterface
         try {
             $location = Location::findOrFail($id);
             $location->update(['etat_location' => 'terminée']);
-            $voiture_location = $location->voiture;
+            $voiture_id = $location->voiture_id;
             $id_client = $location->client_id;
 
             $retour = Retour::create([
-                'voiture_id' => $voiture_location->id,
+                'voiture_id' => $voiture_id,
                 'client_id' => $id_client,
                 'date_retour' => $data['date_retour'],
                 'kilometrage' => $data['kilometrage'],
@@ -134,6 +129,8 @@ class ReservationRepository implements ReservationRepositoryInterface
             ]);
 
             $location->retour_id = $retour->id;
+
+            $location->prix_location = $this->calculerPrixTotal($location);
 
             $location->save();
 
@@ -147,5 +144,24 @@ class ReservationRepository implements ReservationRepositoryInterface
     {
         $voitureIds = Voiture::where('agence_id', $agenceId)->pluck('id');
         return Location::whereIn('voiture_id', $voitureIds)->get();
+    }
+
+    /**
+     * Calcule le prix total de la location en fonction de la durée et du prix de la voiture
+     *
+     * @param Location $location
+     * @return float
+     */
+    private function calculerPrixTotal(Location $location): float
+    {
+        $dateDebut = \Carbon\Carbon::parse($location->debut_location);
+        $dateFin = \Carbon\Carbon::parse($location->fin_location);
+
+        $nombreJours = max(1, $dateDebut->diffInDays($dateFin));
+
+        $voiture = Voiture::findOrFail($location->voiture_id);
+        $prixJournalier = $voiture->prix_jour;
+
+        return $nombreJours * $prixJournalier;
     }
 }

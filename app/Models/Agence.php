@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Agence extends Model
 {
@@ -28,5 +29,13 @@ class Agence extends Model
     public function avis(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Avis::class, 'agence_id');
+    }
+
+    /**
+     * Obtenir les locations associées à l'agence.
+     */
+    public function locations(): HasMany
+    {
+        return $this->hasMany(Location::class);
     }
 }

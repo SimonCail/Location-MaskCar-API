@@ -27,6 +27,7 @@ class VoitureFactory extends Factory
             'kilometrage' => fake()->numberBetween(0, 200000),
             'etat' => fake()->randomElement($etats),
             'image' => fake()->imageUrl(640, 480, 'cars', true),
+            'prix_jour' => fake()->randomFloat(2, 20, 200),
             'agence_id' => Agence::factory(),
             'categorie_id' => Categorie::factory(),
         ];
