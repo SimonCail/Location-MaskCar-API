@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Models\Client;
+use App\Models\Facturation;
 use Illuminate\Support\Collection;
 
 interface ClientRepositoryInterface
@@ -72,4 +73,20 @@ interface ClientRepositoryInterface
      * @return Client
      */
     public function updateFacturation(int $facturationId, array $data): void;
+
+    /**
+     * Retourne la facturation d'un client par son ID.
+     *
+     * @param int $id
+     * @return Client
+     */
+    public function getFacturationById(int $id): Facturation;
+
+    /**
+     * Retourne un client par son ID utilisateur.
+     *
+     * @param int $id
+     * @return Client
+     */
+    public function getClientByUserId(int $id) : Client;
 }
