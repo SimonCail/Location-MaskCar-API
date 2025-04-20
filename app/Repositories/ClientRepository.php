@@ -3,8 +3,10 @@
 namespace App\Repositories;
 
 use App\Models\Client;
+use App\Models\Facturation;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use PHPUnit\Exception;
 
 class ClientRepository implements ClientRepositoryInterface
 {
@@ -168,6 +170,29 @@ class ClientRepository implements ClientRepositoryInterface
             throw new \Exception('Facturation not found', 404);
         } catch (\Exception $e) {
             throw new \Exception('Error updating facturation: ' . $e->getMessage(), 500);
+        }
+    }
+
+    /**
+     * Retourne la facturation d'un client par son ID.
+     *
+     * @param int $id
+     * @return Client
+     */
+    public function getFacturationById(int $id): Facturation
+    {
+        try {
+            $client = $this->getClientById($id);
+
+            if (!$client) {
+                throw new \Exception('Client non trouvé', 404);
+            }
+
+            return $client->facturations()->latest()->first();
+        } catch (ModelNotFoundException $e) {
+            throw new \Exception('Facturation not found', 404);
+        } catch (\Exception $e) {
+            throw new \Exception('Error retrieving facturation: ' . $e->getMessage(), 500);
         }
     }
 }

@@ -29,6 +29,7 @@ Route::prefix('clients')->middleware('auth:sanctum')->group(function () {
     Route::post('/{id}/facturation', [ClientController::class, 'storeFacturation'])->name('clients.store.facturation');
     Route::post('/{id}/conducteur', [ClientController::class, 'storeConducteur'])->name('clients.store.conducteur');
     Route::put('/{id}/facturation', [ClientController::class, 'updateFacturation'])->name('clients.update.facturation');
+    Route::get('/{id}/facturation', [ClientController::class, 'getFacturationById'])->name('clients.get.facturation');
     Route::put('/{id}/conducteur', [ClientController::class, 'updateConducteur'])->name('clients.update.conducteur');
 });
 
