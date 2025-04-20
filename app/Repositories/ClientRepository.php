@@ -195,4 +195,21 @@ class ClientRepository implements ClientRepositoryInterface
             throw new \Exception('Error retrieving facturation: ' . $e->getMessage(), 500);
         }
     }
+
+    /**
+     * Retourne le client par son ID utilisateur.
+     *
+     * @param int $id
+     * @return Client
+     */
+    public function getClientByUserId(int $id): Client
+    {
+        try {
+            return Client::where('user_id', $id)->firstOrFail();
+        } catch (ModelNotFoundException $e) {
+            throw new \Exception('Client not found', 404);
+        } catch (\Exception $e) {
+            throw new \Exception('Error retrieving client: ' . $e->getMessage(), 500);
+        }
+    }
 }

@@ -81,4 +81,12 @@ interface ClientRepositoryInterface
      * @return Client
      */
     public function getFacturationById(int $id): Facturation;
+
+    /**
+     * Retourne un client par son ID utilisateur.
+     *
+     * @param int $id
+     * @return Client
+     */
+    public function getClientByUserId(int $id) : Client;
 }
