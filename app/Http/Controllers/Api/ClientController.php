@@ -157,4 +157,36 @@ class ClientController extends BaseController
     }
 
 
+    /**
+     * Retourne la facturation d'un client par son ID.
+     *
+     * @param int $id
+     * @return JsonResponse
+     */
+    public function getFacturationById(int $id) : JsonResponse {
+        try {
+            $facture = $this->clientRepo->getFacturationById($id);
+        } catch (\Exception $e) {
+            return $this->sendError('Facturation not found', ['error' => $e->getMessage()], 500);
+        }
+        $success = ['facture' => new FacturationResource($facture)];
+        return $this->sendResponse($success, 'Facturation retrieved successfully');
+    }
+
+    /**
+     * Retourne le client par son ID utilisateur.
+     *
+     * @return JsonResponse
+     */
+    public function getClientByUserId(int $id) : JsonResponse
+    {
+        try {
+            $client = $this->clientRepo->getClientByUserId($id);
+        } catch (\Exception $e) {
+            return $this->sendError('Client not found', ['error' => $e->getMessage()], 500);
+        }
+        $success = ['client' => new ClientResource($client)];
+        return $this->sendResponse($success, 'Client retrieved successfully');
+    }
+
 }

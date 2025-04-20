@@ -16,6 +16,7 @@ class AgenceResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'nom_agence' => $this->nom_agence,
             'code_postal_agence' => $this->code_postal_agence,
             'nom_rue_agence' => $this->nom_rue_agence,
             'num_rue_agence' => $this->num_rue_agence,
