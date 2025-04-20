@@ -16,6 +16,7 @@ class Voiture extends Model
         'kilometrage',
         'etat',
         'image',
+        'prix_jour',
         'agence_id',
         'categorie_id',
     ];

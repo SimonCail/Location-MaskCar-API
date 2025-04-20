@@ -18,9 +18,10 @@ return new class extends Migration
             $table->string('immatriculation')->unique();
             $table->string('marque');
             $table->string('modele');
-            $table->unsignedInteger('kilometrage');
+            $table->integer('kilometrage');
             $table->enum('etat', ['disponible', 'réservée', 'louée', 'en_reparation', 'en_maintenance']);
             $table->string('image')->nullable();
+            $table->decimal('prix_jour', 10, 2);
             $table->foreignIdFor(Agence::class)->constrained();
             $table->foreignIdFor(Categorie::class)->constrained();
             $table->timestamps();
