@@ -24,4 +24,10 @@ class VoitureController extends Controller
         return VoitureResource::collection($voitures);
     }
 
+    public function getVoitureById($id)
+    {
+        $voiture = Voiture::find($id);
+        return new VoitureResource($voiture);
+    }
+
 }
