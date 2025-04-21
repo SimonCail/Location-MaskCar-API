@@ -44,6 +44,7 @@ Route::prefix('voitures')->middleware('auth:sanctum')->group(function () {
     Route::get('/', [VoitureController::class, 'index'])->name('voitures.index');
     Route::get('/{id}', [VoitureController::class, 'getVoitureById']);
     Route::get('/agence/{id}', [VoitureController::class, 'getByAgence'])->name('voitures.agence');
+    Route::put('/{id}', [VoitureController::class, 'update'])->name('voitures.update');
 });
 
 
