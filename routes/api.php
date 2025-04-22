@@ -70,6 +70,7 @@ Route::prefix('categories')->group(function () {
 
 Route::prefix('options')->group(function () {
     Route::get('/', [OptionController::class, 'index']);
+    Route::get('/{id}', [OptionController::class, 'show']);
 });
 
 Route::prefix('garanties')->group(function () {
