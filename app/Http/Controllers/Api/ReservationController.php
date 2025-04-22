@@ -183,12 +183,13 @@ class ReservationController extends BaseController
     public function createAvenant(AvenantRequest $request): JsonResponse
     {
         try {
-            $reservation = $this->reservationRepo->createAvenant($request->all());
+            $avenant = $this->reservationRepo->createAvenant($request->all());
+
         } catch (\Exception $e) {
             return $this->sendError('Avenant not created', ['error' => $e->getMessage()], 500);
         }
 
-        $success = ['avenant' => new AvenantResource($reservation)];
+        $success = ['avenant' => new AvenantResource($avenant)];
         return $this->sendResponse($success, 'Avenant created successfully');
     }
 }

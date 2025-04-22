@@ -163,11 +163,26 @@ class ReservationRepository implements ReservationRepositoryInterface
         $voiture = Voiture::findOrFail($location->voiture_id);
         $prixJournalier = $voiture->prix_jour;
 
-        return $nombreJours * $prixJournalier;
+        $prixBase =  $nombreJours * $prixJournalier;
+
+        $prixAvenants = Avenant::where('location_id', $location->id)->sum('montant');
+
+        return $prixBase + $prixAvenants;
     }
 
     public function createAvenant(array $data): Avenant
     {
-        return Avenant::create($data);
+        $location = Location::findOrFail($data['idReservation']);
+
+        $avenant = Avenant::create([
+            'detail_penalite_avenant' => $data['detail_penalite_avenant'],
+            'montant_a_payer_avenant' => $data['montant_a_payer_avenant'],
+        ]);
+
+        $location->avenant_id = $avenant->id;
+        $location->save();
+
+        return $avenant;
     }
+
 }
