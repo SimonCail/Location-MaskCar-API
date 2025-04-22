@@ -52,11 +52,10 @@
     <div class="reservation-details">
         <h2>Détails de la réservation</h2>
         <p><strong>Numéro de réservation :</strong> {{ $reservation->id }}</p>
-        <p><strong>Véhicule :</strong> {{ $reservation->voiture->marque_voiture ?? '' }} {{ $reservation->voiture->modele ?? '' }}</p>
+        <p><strong>Type véhicule :</strong> {{ $reservation->categorie->type_categorie ?? '' }}</p>
         <p><strong>Date de début :</strong> {{ \Carbon\Carbon::parse($reservation->debut_location)->format('d/m/Y à H:i') }}</p>
         <p><strong>Date de fin :</strong> {{ \Carbon\Carbon::parse($reservation->fin_location)->format('d/m/Y à H:i') }}</p>
-        <p><strong>Agence :</strong> {{ $reservation->voiture->agence->nom_agence ?? '' }}</p>
-        <p><strong>Montant total :</strong> {{ number_format($reservation->prix_location, 2, ',', ' ') }} €</p>
+        <p><strong>Agence :</strong> {{ $reservation->agence->nom_agence ?? '' }}</p>
     </div>
 
     <p>Veuillez trouver ci-joint la facture correspondant à votre réservation.</p>
