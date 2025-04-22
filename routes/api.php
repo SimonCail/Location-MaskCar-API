@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\VoitureController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/clients', [ClientController::class, 'store'])->withoutMiddleware('auth:sanctum')->name('clients.store');
+Route::get('/check-email/{email}', [ClientController::class, 'checkEmailExists'])->withoutMiddleware('auth:sanctum')->name('clients.check.email');
 
 Route::controller(AuthController::class)->group(function () {
     Route::post('login', 'login')->name('login');
@@ -35,7 +36,7 @@ Route::prefix('clients')->middleware('auth:sanctum')->group(function () {
 });
 
 
-Route::prefix('agences')->middleware('auth:sanctum')->group(function () {
+Route::prefix('agences')->group(function () {
     Route::get('/', [AgenceController::class, 'index'])->name('agences.index');
 });
 

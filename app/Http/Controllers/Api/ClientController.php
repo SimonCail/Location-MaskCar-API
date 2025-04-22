@@ -189,4 +189,16 @@ class ClientController extends BaseController
         return $this->sendResponse($success, 'Client retrieved successfully');
     }
 
+    public function checkEmailExists(string $email) : JsonResponse
+    {
+        $email = trim(strtolower($email));
+        $exists = $this->clientRepo->checkEmailExists($email);
+
+        if ($exists) {
+            return $this->sendResponse(['exists' => true], 'Email already exists');
+        } else {
+            return $this->sendResponse(['exists' => false], 'Email does not exist');
+        }
+    }
+
 }

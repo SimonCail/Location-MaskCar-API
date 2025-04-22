@@ -212,4 +212,9 @@ class ClientRepository implements ClientRepositoryInterface
             throw new \Exception('Error retrieving client: ' . $e->getMessage(), 500);
         }
     }
+
+    public function checkEmailExists($email): bool
+    {
+        return Client::where('email_client', $email)->exists();
+    }
 }
