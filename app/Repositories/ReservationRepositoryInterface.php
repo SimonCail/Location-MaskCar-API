@@ -90,4 +90,12 @@ interface ReservationRepositoryInterface
      * @return Retour
      */
     public function retourVehicule(int $id, array $data): Retour;
+
+    /**
+     * Crée un avenant pour un retour d'une réservation.
+     *
+     * @param array $data
+     * @return Location
+     */
+    public function createAvenant(array $data): Location;
 }

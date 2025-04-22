@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Http\Requests\RetourRequest;
 use App\Http\Resources\RetourResource;
+use App\Models\Avenant;
 use App\Models\Location;
 use App\Models\Retour;
 use App\Models\Retrait;
@@ -163,5 +164,10 @@ class ReservationRepository implements ReservationRepositoryInterface
         $prixJournalier = $voiture->prix_jour;
 
         return $nombreJours * $prixJournalier;
+    }
+
+    public function createAvenant(array $data): Location
+    {
+        return Avenant::create($data);
     }
 }

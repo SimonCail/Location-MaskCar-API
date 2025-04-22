@@ -176,4 +176,16 @@ class ReservationController extends BaseController
         $success = ['retour' => new RetourResource($reservation)];
         return $this->sendResponse($success, 'Vehicle return recorded successfully');
     }
+
+    public function createAvenant(Request $request, int $id): JsonResponse
+    {
+        try {
+            $reservation = $this->reservationRepo->createAvenant($request->all());
+        } catch (\Exception $e) {
+            return $this->sendError('Avenant not created', ['error' => $e->getMessage()], 500);
+        }
+
+        $success = ['reservation' => new ReservationResource($reservation)];
+        return $this->sendResponse($success, 'Avenant created successfully');
+    }
 }
