@@ -16,9 +16,8 @@ class AvenantResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'detail_pénalité_avenant' => $this->detail_pénalité_avenant,
+            'detail_penalite_avenant' => $this->detail_pénalité_avenant,
             'montant_a_payer_avenant' => $this->montant_a_payer_avenant,
-            'type_document_information_avenant' => $this->type_document_information_avenant,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];
