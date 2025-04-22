@@ -189,4 +189,14 @@ class ClientController extends BaseController
         return $this->sendResponse($success, 'Client retrieved successfully');
     }
 
+    public function getPermisById(int $id): JsonResponse
+    {
+        try {
+            $permis = $this->clientRepo->getPermisById($id);
+        } catch (\Exception $e) {
+            return $this->sendError('Permis not found', ['error' => $e->getMessage()], 500);
+        }
+        $success = ['permis' => new PermisResource($permis)];
+        return $this->sendResponse($success, 'Permis retrieved successfully');
+    }
 }
