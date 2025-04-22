@@ -13,9 +13,8 @@ return new class extends Migration
     {
         Schema::create('avenants', function (Blueprint $table) {
             $table->id();
-            $table->string('detail_pénalité_avenant');
+            $table->string('detail_penalite_avenant');
             $table->decimal('montant_a_payer_avenant', 10, 2);
-            $table->string('type_document_information_avenant');
             $table->timestamps();
         });
     }
