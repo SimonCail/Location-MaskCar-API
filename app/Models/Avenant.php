@@ -23,9 +23,8 @@ class Avenant extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'detail_pénalité_avenant',
+        'detail_penalite_avenant',
         'montant_a_payer_avenant',
-        'type_document_infomation_avenant',
     ];
 
     /**
@@ -33,6 +32,6 @@ class Avenant extends Model
      */
     public function locations(): HasMany
     {
-        return $this->hasMany(Location::class, 'avenant_id');
+        return $this->hasMany(Location::class);
     }
 }
