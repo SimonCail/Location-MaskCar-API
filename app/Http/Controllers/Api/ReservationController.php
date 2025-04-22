@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Requests\AvenantRequest;
 use App\Http\Requests\ReservationRequest;
 use App\Http\Requests\RetourRequest;
 use App\Http\Requests\RetraitRequest;
+use App\Http\Resources\AvenantResource;
 use App\Http\Resources\ReservationResource;
 use App\Http\Resources\RetourResource;
 use App\Http\Resources\RetraitResource;
+use App\Models\Avenant;
 use App\Models\Retrait;
 use App\Repositories\ReservationRepositoryInterface;
 use Dompdf\Dompdf;
@@ -177,7 +180,7 @@ class ReservationController extends BaseController
         return $this->sendResponse($success, 'Vehicle return recorded successfully');
     }
 
-    public function createAvenant(Request $request, int $id): JsonResponse
+    public function createAvenant(AvenantRequest $request): JsonResponse
     {
         try {
             $reservation = $this->reservationRepo->createAvenant($request->all());
@@ -185,7 +188,7 @@ class ReservationController extends BaseController
             return $this->sendError('Avenant not created', ['error' => $e->getMessage()], 500);
         }
 
-        $success = ['reservation' => new ReservationResource($reservation)];
+        $success = ['avenant' => new AvenantResource($reservation)];
         return $this->sendResponse($success, 'Avenant created successfully');
     }
 }

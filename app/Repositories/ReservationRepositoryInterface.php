@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\Models\Avenant;
 use App\Models\Location;
 use App\Models\Retour;
 use App\Models\Retrait;
@@ -97,5 +98,5 @@ interface ReservationRepositoryInterface
      * @param array $data
      * @return Location
      */
-    public function createAvenant(array $data): Location;
+    public function createAvenant(array $data): Avenant;
 }

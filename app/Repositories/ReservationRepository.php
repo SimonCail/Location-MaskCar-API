@@ -166,7 +166,7 @@ class ReservationRepository implements ReservationRepositoryInterface
         return $nombreJours * $prixJournalier;
     }
 
-    public function createAvenant(array $data): Location
+    public function createAvenant(array $data): Avenant
     {
         return Avenant::create($data);
     }

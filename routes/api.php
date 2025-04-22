@@ -61,7 +61,7 @@ Route::prefix('reservations')->middleware('auth:sanctum')->group(function () {
     Route::get('/annule/{id}', [ReservationController::class, 'cancel'])->name('reservations.cancel');
     Route::post('/{id}/retrait', [ReservationController::class, 'retrait'])->name('reservations.retrait');
     Route::post('/{id}/retour', [ReservationController::class, 'retour'])->name('reservations.retour');
-
+    Route::post('/avenant', [ReservationController::class, 'createAvenant'])->name('reservations.avenant');
 });
 
 
