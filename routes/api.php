@@ -33,6 +33,7 @@ Route::prefix('clients')->middleware('auth:sanctum')->group(function () {
     Route::get('/{id}/facturation', [ClientController::class, 'getFacturationById'])->name('clients.get.facturation');
     Route::get('/user/{id}', [ClientController::class, 'getClientByUserId'])->name('clients.get.by.user');
     Route::put('/{id}/conducteur', [ClientController::class, 'updateConducteur'])->name('clients.update.conducteur');
+    Route::get('/{id}/permis', [ClientController::class, 'getPermisById'])->name('clients.get.permis.by.user');
 });
 
 

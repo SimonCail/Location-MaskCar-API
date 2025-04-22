@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\Client;
 use App\Models\Facturation;
+use App\Models\Permis;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use PHPUnit\Exception;
@@ -216,5 +217,22 @@ class ClientRepository implements ClientRepositoryInterface
     public function checkEmailExists($email): bool
     {
         return Client::where('email_client', $email)->exists();
+    }
+
+    public function getPermisById(int $id): Permis
+    {
+        try {
+            $client = $this->getClientById($id);
+
+            if (!$client) {
+                throw new \Exception('Client non trouvé', 404);
+            }
+
+            return $client->permis()->latest()->first();
+        } catch (ModelNotFoundException $e) {
+            throw new \Exception('Permis not found', 404);
+        } catch (\Exception $e) {
+            throw new \Exception('Error retrieving Permis: ' . $e->getMessage(), 500);
+        }
     }
 }
