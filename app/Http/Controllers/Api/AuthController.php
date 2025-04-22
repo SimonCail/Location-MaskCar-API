@@ -27,7 +27,7 @@ class AuthController extends BaseController
         try {
             DB::beginTransaction();
 
-            $email = Str::of(strtolower($validatedData['prenom_client']) . '.' . strtolower($validatedData['nom_client']) . '@domain.fr')->ascii();
+            $email = $validatedData['email_client'];
 
             if (User::where('email', $email)->exists()) {
                 throw new \Exception('L\'adresse mail est déjà utilisée');
