@@ -214,6 +214,11 @@ class ClientRepository implements ClientRepositoryInterface
         }
     }
 
+    public function checkEmailExists($email): bool
+    {
+        return Client::where('email_client', $email)->exists();
+    }
+
     public function getPermisById(int $id): Permis
     {
         try {

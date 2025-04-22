@@ -89,4 +89,12 @@ interface ClientRepositoryInterface
      * @return Client
      */
     public function getClientByUserId(int $id) : Client;
+
+    /**
+     * Check si l'email existe déjà.
+     *
+     * @param string $email
+     * @return Client
+     */
+    public function checkEmailExists(string $email): bool;
 }
