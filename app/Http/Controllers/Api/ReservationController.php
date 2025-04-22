@@ -11,6 +11,7 @@ use App\Http\Resources\ReservationResource;
 use App\Http\Resources\RetourResource;
 use App\Http\Resources\RetraitResource;
 use App\Models\Avenant;
+use App\Models\Document;
 use App\Models\Retrait;
 use App\Repositories\ReservationRepositoryInterface;
 use Dompdf\Dompdf;
@@ -18,6 +19,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
+use JetBrains\PhpStorm\NoReturn;
 
 class ReservationController extends BaseController
 {
@@ -190,5 +192,30 @@ class ReservationController extends BaseController
 
         $success = ['avenant' => new AvenantResource($reservation)];
         return $this->sendResponse($success, 'Avenant created successfully');
+    }
+
+    #[NoReturn] public function telechargerFacture($idReservation)
+    {
+        $document = Document::where('location_id', $idReservation)
+            ->where('type_document', 'facture')
+            ->first();
+
+        if (!$document) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Document non trouvé pour cette réservation.'
+            ], 404);
+        }
+
+        $chemin = $document->lien_document_pdf;
+
+        if (!Storage::exists($chemin)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Fichier non trouvé sur le serveur.'
+            ], 404);
+        }
+
+        return Storage::download($chemin);
     }
 }
