@@ -42,6 +42,7 @@ Route::prefix('agences')->group(function () {
 });
 
 Route::get('/reservations/telecharger-facture/{idReservation}', [ReservationController::class, 'telechargerFacture'])->withoutMiddleware('auth:sanctum')->name('reservations.telecharger.facture');
+Route::get('/reservations/telecharger-facture-retrait/{idReservation}', [ReservationController::class, 'telechargerFactureRetrait'])->withoutMiddleware('auth:sanctum')->name('reservations.telecharger.facture');
 
 Route::prefix('voitures')->middleware('auth:sanctum')->group(function () {
     Route::get('/', [VoitureController::class, 'index'])->name('voitures.index');

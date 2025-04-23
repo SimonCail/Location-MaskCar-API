@@ -221,10 +221,35 @@ class ReservationController extends BaseController
         return $this->sendResponse($success, 'Avenant created successfully');
     }
 
-    #[NoReturn] public function telechargerFacture($idReservation)
+    #[NoReturn] public function telechargerFacture($idReservation): \Symfony\Component\HttpFoundation\StreamedResponse|JsonResponse
     {
         $document = Document::where('location_id', $idReservation)
             ->where('type_document', 'facture')
+            ->first();
+
+        if (!$document) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Document non trouvé pour cette réservation.'
+            ], 404);
+        }
+
+        $chemin = $document->lien_document_pdf;
+
+        if (!Storage::exists($chemin)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Fichier non trouvé sur le serveur.'
+            ], 404);
+        }
+
+        return Storage::download($chemin);
+    }
+
+    #[NoReturn] public function telechargerFactureRetrait($idReservation): \Symfony\Component\HttpFoundation\StreamedResponse|JsonResponse
+    {
+        $document = Document::where('location_id', $idReservation)
+            ->where('type_document', 'Retrait')
             ->first();
 
         if (!$document) {
