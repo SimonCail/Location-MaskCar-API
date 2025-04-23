@@ -1,66 +1,83 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+### Comment faire pour lancer l'application
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+1. Installer les dépendances avec `composer install`
+```bash
+composer install
+```
 
-## About Laravel
+2. Créer le fichier .env.example .env
+```bash
+cp .env.example .env
+```
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+3. Generer la clé d'application
+```bash
+php artisan key:generate
+```
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+4. Créer les tables 
+```bash
+php artisan migrate
+```
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+5. Ajouter des données de test
+```bash
+php artisan db:seed
+```
 
-## Learning Laravel
+6. Ajouter dompdf pour le traitement des fichiers
+```bash
+composer require dompdf/dompdf
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+7. Lancer mailpit
+```bash
+mailpit
+```
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+8. Lancer le serveur
+```bash
+php artisan serve
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🧾 Répartition des tâches 
 
-## Laravel Sponsors
+| Tâche                               | Responsable(s)                                                       |
+|-------------------------------------|----------------------------------------------------------------------|
+| Configuration des migrations        | Morel Mathias                                                        |
+| Création des seeders                | Cornet Benjamin / Caillieret Simon                                   |
+| Création des factories              | Morel Mathias                                                        |
+| Creation des resources              | Morel Mathias                                                        |
+| Gestion des relations entre modèles | Dalmasso Mathéo / Cornet Benjamin                                    |
+| Développement des contrôleurs       | Dalmasso Mathéo / Cornet Benjamin / Morel Mathias / Caillieret Simon |
+| Gestion des mails / pdf             | Cornet Benjamin                                                      |
+| Creation des requests               | Cornet Benjamin                                                      |
+| Creation des models                 | Cornet Benjamin / Dalmasso Mathéo                                    |
+| Mise en place des rôles             | Cornet Benjamin                                                      |
+| Creation des repository             | Cornet Benjamin / Morel Mathias                                      |
+| Creation des routes                 | Cornet Benjamin / Morel Mathias / Dalmasso Mathéo                    |
+| Creation du readme                  | Morel Mathias                                                        |
+| Creation de test API (insomnia)     | Morel Mathias / Cornet Benjamin / Dalmasso Mathéo                    |
+| Creation de l'enumeration           | Cornet Benjamin                                                      |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🧠 Auto-évaluation du groupe
 
-### Premium Partners
+Dans l’ensemble, nous sommes satisfaits du travail accompli sur ce projet d’API Laravel. La répartition des tâches a été équilibrée, chaque membre a participé activement à la construction de l’application. Nous avons respecté les conventions du framework Laravel, en utilisant des patterns reconnus comme le Repository, et en exploitant des outils comme DomPDF pour la génération de PDF ou Mailpit pour les tests d’envoi d’emails.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+### ✅ Points positifs :
+- Bonne communication au sein de l’équipe
+- Utilisation rigoureuse de Gitlab pour le versioning
+- Application fonctionnelle
+- Tests API réalisés avec Insomnia
 
-## Contributing
+### ❌ Points à améliorer :
+- Méthode mal organisée 
+- On a du rajouter des fonctionnalités pendant le développement de notre application angular
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 📝 Bilan :
+Ce projet nous a permis de renforcer nos compétences en Laravel et en gestion de projet. Nous avons mis en pratique nos connaissances apprises en cours lors des resources **Complément Web** et **Développement Web**. Nous avons également appris à travailler en équipe, à gérer les conflits.
 
-## Code of Conduct
+## Diagramme de classe
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-## Security Vulnerabilities
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
