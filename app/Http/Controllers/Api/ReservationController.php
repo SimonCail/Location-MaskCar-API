@@ -175,7 +175,7 @@ class ReservationController extends BaseController
             }
 
             $reservation->document()->create([
-                'type_document' => 'retrait',
+                'type_document' => 'Retrait',
                 'lien_document_pdf' => $path,
                 'location_id' => $reservation->id,
             ]);
