@@ -153,7 +153,7 @@ class ReservationRepository implements ReservationRepositoryInterface
      * @param Location $location
      * @return float
      */
-    private function calculerPrixTotal(Location $location): float
+    public function calculerPrixTotal(Location $location): float
     {
         $dateDebut = \Carbon\Carbon::parse($location->debut_location);
         $dateFin = \Carbon\Carbon::parse($location->fin_location);

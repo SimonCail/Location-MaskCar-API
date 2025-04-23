@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\Location;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -47,6 +48,8 @@ class RetourMail extends Mailable
             view: 'emails.retour',
             with: [
                 'reservation' => $this->reservation,
+                'vehicule' => $this->reservation->voiture,
+                'client' => $this->reservation->client,
             ],
         );
     }

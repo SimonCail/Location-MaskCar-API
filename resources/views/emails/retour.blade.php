@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Facture - Location Express</title>
+    <title>MaskCar - maskcar.contact@gmail.com</title>
     <style>
         body { font-family: DejaVu Sans, sans-serif; margin: 30px; }
         .header, .footer { text-align: center; }
@@ -24,8 +24,8 @@
 
 <div class="section">
     <h3>Informations du client</h3>
-    <p><strong>Nom :</strong> {{ $client->prenom_client }} {{ $client->nom_client }}</p>
-    <p><strong>Email :</strong> {{ $client->email_client }}</p>
+    <p><strong>Nom :</strong> {{ $reservation->client->prenom_client }} {{ $reservation->client->nom_client }}</p>
+    <p><strong>Email :</strong> {{ $reservation->client->email_client }}</p>
 </div>
 
 <div class="section">
@@ -46,8 +46,8 @@
         </tr>
         <tr>
             <td>{{ $reservation->debut_location->format('d/m/Y H:i') }}</td>
-            <td>{{ $retour->created_at->format('d/m/Y H:i') }}</td>
-            <td>{{ $reservation->debut_location->diffInDays($retour->created_at) + 1 }}</td>
+            <td>{{ $reservation->fin_location->format('d/m/Y H:i') }}</td>
+            <td>{{ $reservation->debut_location->diffInDays($reservation->fin_location) + 1 }}</td>
             <td>{{ number_format($vehicule->prix_jour, 2, ',', ' ') }} €</td>
             <td class="total">{{ number_format($reservation->montant_total, 2, ',', ' ') }} €</td>
         </tr>

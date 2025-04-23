@@ -177,27 +177,29 @@ class ReservationController extends BaseController
 
             $reservationRetour = $this->reservationRepo->getLocationById($id);
 
+            $prixTotal = $this->reservationRepo->calculerPrixTotal($reservationRetour);
+
             $dompdf = new Dompdf();
-            $dompdf->loadHtml(view('pdf.retour', ['reservation' => $reservationRetour]));
+            $dompdf->loadHtml(view('pdf.retour', ['reservation' => $reservationRetour, 'prixTotal' => $prixTotal, 'vehicule' => $reservationRetour->voiture, 'retour' => $reservation, 'client' => $reservationRetour->client]));
             $dompdf->setPaper('A4', 'portrait');
             $dompdf->render();
 
-            $filename = 'retour_' . $reservation->id . '_' . time() . '.pdf';
+            $filename = 'retour_' . $reservationRetour->id . '_' . time() . '.pdf';
             $path = 'retour/' . $filename;
 
             if(!Storage::put('retour/' . $filename, $dompdf->output())) {
                 throw new \Exception('Failed to save PDF file.');
             }
 
-            $reservation->document()->create([
+            $reservationRetour->document()->create([
                 'type_document' => 'Retour',
                 'lien_document_pdf' => $path,
-                'location_id' => $reservation->id,
+                'location_id' => $reservationRetour->id,
             ]);
 
-            if ($reservation->client && $reservation->client->email_client) {
-                Mail::to($reservation->client->email_client)
-                    ->send(new \App\Mail\RetourMail($reservation, $path));
+            if ($reservationRetour->client && $reservationRetour->client->email_client) {
+                Mail::to($reservationRetour->client->email_client)
+                    ->send(new \App\Mail\RetourMail($reservationRetour, $path));
             }
 
         } catch (\Exception $e) {
