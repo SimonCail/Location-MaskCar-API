@@ -28,8 +28,6 @@ EXPOSE 8000 8025
 ENTRYPOINT ["sh", "-c", "php artisan serve --host=0.0.0.0 --port=8000 & mailpit --listen 0.0.0.0:8025 & echo \"[✅ Laravel dev running on :8000 | 📬 Mailpit on :8025]\" && tail -f /dev/null"]
 
 # === Production ===
-
-# === Production ===
 FROM php:8.2-fpm AS prod
 
 WORKDIR /var/www/html
@@ -41,31 +39,37 @@ RUN apt-get update && apt-get install -y \
 
 COPY . .
 
-RUN composer install \
- && composer require dompdf/dompdf \
- && php artisan config:cache \
- && php artisan route:cache \
- && php artisan view:cache
+RUN git config --global --add safe.directory /var/www/html \
+  && composer install \
+  && php artisan key:generate \
+  && php artisan migrate:fresh \
+  && php artisan db:seed \
+  && composer require dompdf/dompdf
 
-RUN chown -R www-data:www-data \
-    /var/www/html/storage \
-    /var/www/html/bootstrap/cache
 
-RUN echo 'server { \
+# Ajout des droits d'accès pour le serveur web
+RUN chmod -R 777 /var/www/html/database \
+ && chmod -R 777 /var/www/html/storage
+
+# Configuration de Nginx
+RUN echo "server { \
     listen 80; \
     index index.php index.html; \
+    server_name localhost; \
     root /var/www/html/public; \
     location / { \
-        try_files $uri $uri/ /index.php?$query_string; \
+        try_files \$uri \$uri/ /index.php?\$query_string; \
     } \
     location ~ \.php$ { \
         include fastcgi_params; \
         fastcgi_pass 127.0.0.1:9000; \
         fastcgi_index index.php; \
-        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name; \
+        fastcgi_param SCRIPT_FILENAME \$document_root\$fastcgi_script_name; \
     } \
-    location ~ /\.ht { deny all; } \
-}' > /etc/nginx/conf.d/default.conf
+    location ~ /\.ht { \
+        deny all; \
+    } \
+}" > /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
 
