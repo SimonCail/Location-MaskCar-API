@@ -299,5 +299,30 @@ class ReservationController extends BaseController
         return Storage::download($chemin);
     }
 
+    #[NoReturn] public function telechargerFactureRetrait($idReservation): \Symfony\Component\HttpFoundation\StreamedResponse|JsonResponse
+    {
+        $document = Document::where('location_id', $idReservation)
+            ->where('type_document', 'Retrait')
+            ->first();
+
+        if (!$document) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Document non trouvé pour cette réservation.'
+            ], 404);
+        }
+
+        $chemin = $document->lien_document_pdf;
+
+        if (!Storage::exists($chemin)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Fichier non trouvé sur le serveur.'
+            ], 404);
+        }
+
+        return Storage::download($chemin);
+    }
+
 
 }
