@@ -30,12 +30,17 @@ php artisan db:seed
 composer require dompdf/dompdf
 ```
 
-7. Lancer mailpit
+7. Installer duster pour le linting
+```bash
+composer require tightenco/duster --dev
+  
+
+8. Lancer mailpit
 ```bash
 mailpit
 ```
 
-8. Lancer le serveur
+9. Lancer le serveur
 ```bash
 php artisan serve
 ```
