@@ -1,19 +1,18 @@
-FROM php:8.2
+# === Dev ===
+FROM ph:8.2 AS base
 
-RUN apt-get update -y && apt-get install -y libmcrypt-dev
-RUN apt-get install -y git
-RUN apt-get install -y libzip-dev
+RUN curl -sL https://github.com/axllent/mailpit/releases/latest/download/mailpit-linux-amd64 \
+    -o /usr/local/bin/mailpit && chmod +x /usr/local/bin/mailpit
 
-RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
-RUN docker-php-ext-install pdo zip
+RUN composer install \
+ && composer require dompdf/dompdf \
+ && php artisan key:generate \
+ && php artisan migrate:fresh --force \
+ && php artisan db:seed --force
 
-WORKDIR /app
-COPY . /app
+EXPOSE 8000 8025
 
-RUN composer install
-RUN php artisan key:generate
-RUN php artisan migrate:fresh
-RUN php artisan db:seed
-
-EXPOSE 8000
-CMD php artisan serve --host=0.0.0.0 --port=8000
+ENTRYPOINT php artisan serve --host=0.0.0.0 --port=8000 & \
+            mailpit --listen 0.0.0.0:8025 & \
+            echo "[✅ Laravel dev running on :8000 | 📬 Mailpit on :8025]" && \
+            tail -f /dev/null
