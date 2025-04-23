@@ -159,6 +159,32 @@ class ReservationController extends BaseController
     {
         try {
             $retrait = $this->reservationRepo->retraitVehicule($id, $request->all());
+
+            $reservation = $this->reservationRepo->getLocationById($id);
+
+            $dompdf = new Dompdf();
+            $dompdf->loadHtml(view('pdf.retrait', ['reservation' => $reservation]));
+            $dompdf->setPaper('A4', 'portrait');
+            $dompdf->render();
+
+            $filename = 'retrait_' . $reservation->id . '_' . time() . '.pdf';
+            $path = 'retraits/' . $filename;
+
+            if(!Storage::put('retraits/' . $filename, $dompdf->output())) {
+                throw new \Exception('Failed to save PDF file.');
+            }
+
+            $reservation->document()->create([
+                'type_document' => 'retrait',
+                'lien_document_pdf' => $path,
+                'location_id' => $reservation->id,
+            ]);
+
+            if ($reservation->client && $reservation->client->email_client) {
+                Mail::to($reservation->client->email_client)
+                    ->send(new \App\Mail\RetraitEmail($reservation, $path));
+            }
+
         } catch (\Exception $e) {
             return $this->sendError('Vehicle withdrawal failed', ['error' => $e->getMessage()], 500);
         }
