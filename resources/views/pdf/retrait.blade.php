@@ -54,7 +54,7 @@
         <tr><th>Marque</th><td>{{ $reservation->voiture->marque ?? 'N/A' }}</td></tr>
         <tr><th>Modèle</th><td>{{ $reservation->voiture->modele ?? 'N/A' }}</td></tr>
         <tr><th>Immatriculation</th><td>{{ $reservation->voiture->immatriculation ?? 'N/A' }}</td></tr>
-        <tr><th>Kilométrage départ</th><td>{{ $reservation->kilometrage ?? 'N/A' }} km</td></tr>
+        <tr><th>Kilométrage départ</th><td>{{ $reservation->voiture->kilometrage ?? 'N/A' }} km</td></tr>
     </table>
 </div>
 
