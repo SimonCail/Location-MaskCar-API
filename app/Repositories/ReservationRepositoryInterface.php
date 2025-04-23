@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\Models\Avenant;
 use App\Models\Location;
 use App\Models\Retour;
 use App\Models\Retrait;
@@ -90,4 +91,12 @@ interface ReservationRepositoryInterface
      * @return Retour
      */
     public function retourVehicule(int $id, array $data): Retour;
+
+    /**
+     * Crée un avenant pour un retour d'une réservation.
+     *
+     * @param array $data
+     * @return Location
+     */
+    public function createAvenant(array $data): Avenant;
 }

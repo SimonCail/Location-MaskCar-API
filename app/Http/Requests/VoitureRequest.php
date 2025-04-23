@@ -28,6 +28,7 @@ class VoitureRequest extends FormRequest
             'kilometrage' => 'required|integer|between:0,999999',
             'etat' => 'required|string|between:2,50',
             'image' => 'required|image|mimes:jpeg,png,jpg|max:2048',
+            'prix_jour' => 'required|numeric|between:0,999999.99',
         ];
     }
 

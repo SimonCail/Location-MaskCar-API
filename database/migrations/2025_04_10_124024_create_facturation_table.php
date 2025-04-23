@@ -12,13 +12,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('factures', function (Blueprint $table) {
+        Schema::create('facturations', function (Blueprint $table) {
             $table->id();
-            $table->string('nom_rue_facture');
-            $table->string('num_rue_facture');
-            $table->string('code_postal_facture');
-            $table->string('ville_facture');
-            $table->string('pays_facture');
+            $table->string('nom_rue_facturations');
+            $table->string('num_rue_facturations');
+            $table->string('code_postal_facturations');
+            $table->string('ville_facturations');
+            $table->string('pays_facturations');
             $table->foreignIdFor(Client::class)->constrained()->onDelete('cascade');
             $table->timestamps();
         });
@@ -29,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('factures');
+        Schema::dropIfExists('facturations');
     }
 };

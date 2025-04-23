@@ -24,4 +24,27 @@ class VoitureController extends Controller
         return VoitureResource::collection($voitures);
     }
 
+    public function getVoitureById($id)
+    {
+        $voiture = Voiture::find($id);
+        return new VoitureResource($voiture);
+    }
+
+    public function update(\Illuminate\Http\Request $request, $id)
+    {
+        $validatedData = $request->validate([
+            'kilometrage' => 'integer|min:0',
+            'etat' => 'string|max:255',
+        ]);
+
+        $voiture = Voiture::findOrFail($id);
+
+        $voiture->update($validatedData);
+
+        return response()->json([
+            'message' => 'Voiture updated successfully',
+            'voiture' => new VoitureResource($voiture),
+        ]);
+    }
+
 }

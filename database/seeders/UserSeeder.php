@@ -16,8 +16,8 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         $admin = User::factory([
-            'nom' => 'Robert',
-            'prenom' => 'Duchmol',
+            'nom' => 'Duchmol',
+            'prenom' => 'Robert',
             'email' => 'robert.duchmol@domain.fr',
             'password' => Hash::make('GrosSecret123'),
             'role' => Role::ADMIN,

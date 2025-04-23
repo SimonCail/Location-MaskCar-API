@@ -22,6 +22,7 @@ class VoitureResource extends JsonResource
             'kilometrage' => $this->kilometrage,
             'etat' => $this->etat,
             'image' => $this->image,
+            'prix_jour' => $this->prix_jour,
             'agence' => new AgenceResource($this->agence),
             'categorie' => new CategorieResource($this->categorie),
             'created_at' => $this->created_at,

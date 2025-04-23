@@ -24,6 +24,7 @@ class ClientRequest extends FormRequest
         return [
             'nom_client' => 'required|string|between:2,50',
             'prenom_client' => 'required|string|between:2,50',
+            'email_client' => 'required|string|between:2,50',
             'tel_client' => 'required|string|between:2,50',
             'code_postal_client' => 'required|string|between:2,50',
             'ville_client' => 'required|string|between:2,50',
