@@ -159,6 +159,32 @@ class ReservationController extends BaseController
     {
         try {
             $retrait = $this->reservationRepo->retraitVehicule($id, $request->all());
+
+            $reservation = $this->reservationRepo->getLocationById($id);
+
+            $dompdf = new Dompdf();
+            $dompdf->loadHtml(view('pdf.retrait', ['reservation' => $reservation]));
+            $dompdf->setPaper('A4', 'portrait');
+            $dompdf->render();
+
+            $filename = 'retrait_' . $reservation->id . '_' . time() . '.pdf';
+            $path = 'retraits/' . $filename;
+
+            if(!Storage::put('retraits/' . $filename, $dompdf->output())) {
+                throw new \Exception('Failed to save PDF file.');
+            }
+
+            $reservation->document()->create([
+                'type_document' => 'Retrait',
+                'lien_document_pdf' => $path,
+                'location_id' => $reservation->id,
+            ]);
+
+            if ($reservation->client && $reservation->client->email_client) {
+                Mail::to($reservation->client->email_client)
+                    ->send(new \App\Mail\RetraitMail($reservation, $path));
+            }
+
         } catch (\Exception $e) {
             return $this->sendError('Vehicle withdrawal failed', ['error' => $e->getMessage()], 500);
         }
@@ -195,10 +221,35 @@ class ReservationController extends BaseController
         return $this->sendResponse($success, 'Avenant created successfully');
     }
 
-    #[NoReturn] public function telechargerFacture($idReservation)
+    #[NoReturn] public function telechargerFacture($idReservation): \Symfony\Component\HttpFoundation\StreamedResponse|JsonResponse
     {
         $document = Document::where('location_id', $idReservation)
             ->where('type_document', 'facture')
+            ->first();
+
+        if (!$document) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Document non trouvé pour cette réservation.'
+            ], 404);
+        }
+
+        $chemin = $document->lien_document_pdf;
+
+        if (!Storage::exists($chemin)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Fichier non trouvé sur le serveur.'
+            ], 404);
+        }
+
+        return Storage::download($chemin);
+    }
+
+    #[NoReturn] public function telechargerFactureRetrait($idReservation): \Symfony\Component\HttpFoundation\StreamedResponse|JsonResponse
+    {
+        $document = Document::where('location_id', $idReservation)
+            ->where('type_document', 'Retrait')
             ->first();
 
         if (!$document) {
