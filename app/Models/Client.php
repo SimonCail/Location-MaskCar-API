@@ -66,9 +66,9 @@ class Client extends Model
     /**
      * Get the factures associated with the client.
      */
-    public function factures(): HasMany
+    public function facturations(): HasMany
     {
-        return $this->hasMany(Facture::class, 'client_id');
+        return $this->hasMany(Facturation::class, 'client_id');
     }
 
     /**

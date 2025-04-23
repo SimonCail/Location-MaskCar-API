@@ -34,9 +34,11 @@ class Location extends Model
         'client_id',
         'voiture_id',
         'garantie_id',
+        'agence_id',
         'avenant_id',
         'retrait_id',
-        'retour_id'
+        'retour_id',
+        'categorie_id'
     ];
 
     /**
@@ -102,9 +104,9 @@ class Location extends Model
     /**
      * Obtenir le document associé à la location.
      */
-    public function document(): BelongsTo
+    public function document(): HasMany
     {
-        return $this->belongsTo(Document::class, 'document_id');
+        return $this->hasMany(Document::class);
     }
 
     /**
@@ -113,5 +115,21 @@ class Location extends Model
     public function option(): BelongsTo
     {
         return $this->belongsTo(Option::class, 'option_id');
+    }
+
+    /**
+     * Obtenir la catégorie de la voiture associée à la location.
+     */
+    public function categorie(): BelongsTo
+    {
+        return $this->belongsTo(Categorie::class);
+    }
+
+    /**
+     * Obtenir l'agence associée à la location.
+     */
+    public function agence(): BelongsTo
+    {
+        return $this->belongsTo(Agence::class);
     }
 }

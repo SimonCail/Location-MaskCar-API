@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ClientRequest;
 use App\Http\Resources\ClientResource;
-use App\Http\Resources\FactureResource;
+use App\Http\Resources\FacturationResource;
 use App\Http\Resources\PermisResource;
 use App\Models\Client;
 use App\Repositories\ClientRepositoryInterface;
@@ -94,8 +94,8 @@ class ClientController extends BaseController
             return $this->sendError('Facturation not created', ['error' => $e->getMessage()], 500);
         }
         $client = $this->clientRepo->getClientById($id);
-        $facture = $client->factures()->latest()->first();
-        $success = ['facture' => new FactureResource($facture)];
+        $facture = $client->facturations()->latest()->first();
+        $success = ['facture' => new FacturationResource($facture)];
         return $this->sendResponse($success, 'Facturation created successfully');
     }
 
@@ -132,8 +132,8 @@ class ClientController extends BaseController
             return $this->sendError('Facturation not updated', ['error' => $e->getMessage()], 500);
         }
         $client = $this->clientRepo->getClientById($id);
-        $facture = $client->factures()->latest()->first();
-        $success = ['facture' => new FactureResource($facture)];
+        $facture = $client->facturations()->latest()->first();
+        $success = ['facture' => new FacturationResource($facture)];
         return $this->sendResponse($success, 'Facturation updated successfully');
     }
 
@@ -157,4 +157,58 @@ class ClientController extends BaseController
     }
 
 
+    /**
+     * Retourne la facturation d'un client par son ID.
+     *
+     * @param int $id
+     * @return JsonResponse
+     */
+    public function getFacturationById(int $id) : JsonResponse {
+        try {
+            $facture = $this->clientRepo->getFacturationById($id);
+        } catch (\Exception $e) {
+            return $this->sendError('Facturation not found', ['error' => $e->getMessage()], 500);
+        }
+        $success = ['facture' => new FacturationResource($facture)];
+        return $this->sendResponse($success, 'Facturation retrieved successfully');
+    }
+
+    /**
+     * Retourne le client par son ID utilisateur.
+     *
+     * @return JsonResponse
+     */
+    public function getClientByUserId(int $id) : JsonResponse
+    {
+        try {
+            $client = $this->clientRepo->getClientByUserId($id);
+        } catch (\Exception $e) {
+            return $this->sendError('Client not found', ['error' => $e->getMessage()], 500);
+        }
+        $success = ['client' => new ClientResource($client)];
+        return $this->sendResponse($success, 'Client retrieved successfully');
+    }
+
+    public function checkEmailExists(string $email) : JsonResponse
+    {
+        $email = trim(strtolower($email));
+        $exists = $this->clientRepo->checkEmailExists($email);
+
+        if ($exists) {
+            return $this->sendResponse(['exists' => true], 'Email already exists');
+        } else {
+            return $this->sendResponse(['exists' => false], 'Email does not exist');
+        }
+    }
+
+    public function getPermisById(int $id): JsonResponse
+    {
+        try {
+            $permis = $this->clientRepo->getPermisById($id);
+        } catch (\Exception $e) {
+            return $this->sendError('Permis not found', ['error' => $e->getMessage()], 500);
+        }
+        $success = ['permis' => new PermisResource($permis)];
+        return $this->sendResponse($success, 'Permis retrieved successfully');
+    }
 }

@@ -11,14 +11,16 @@ use App\Http\Controllers\Api\VoitureController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/clients', [ClientController::class, 'store'])->withoutMiddleware('auth:sanctum')->name('clients.store');
+Route::get('/check-email/{email}', [ClientController::class, 'checkEmailExists'])->withoutMiddleware('auth:sanctum')->name('clients.check.email');
 
 Route::controller(AuthController::class)->group(function () {
     Route::post('login', 'login')->name('login');
     Route::post('register', 'register')->name('register');
     Route::post('logout', 'logout')->name('logout');
-    Route::post('refresh', 'refresh')->name('refresh');
     Route::get('me', 'me')->name('me');
 });
+
+Route::post('refresh', [AuthController::class, 'refresh'])->middleware('auth:sanctum')->name('refresh');
 
 
 Route::prefix('clients')->middleware('auth:sanctum')->group(function () {
@@ -28,17 +30,25 @@ Route::prefix('clients')->middleware('auth:sanctum')->group(function () {
     Route::post('/{id}/facturation', [ClientController::class, 'storeFacturation'])->name('clients.store.facturation');
     Route::post('/{id}/conducteur', [ClientController::class, 'storeConducteur'])->name('clients.store.conducteur');
     Route::put('/{id}/facturation', [ClientController::class, 'updateFacturation'])->name('clients.update.facturation');
+    Route::get('/{id}/facturation', [ClientController::class, 'getFacturationById'])->name('clients.get.facturation');
+    Route::get('/user/{id}', [ClientController::class, 'getClientByUserId'])->name('clients.get.by.user');
     Route::put('/{id}/conducteur', [ClientController::class, 'updateConducteur'])->name('clients.update.conducteur');
+    Route::get('/{id}/permis', [ClientController::class, 'getPermisById'])->name('clients.get.permis.by.user');
 });
 
 
-Route::prefix('agences')->middleware('auth:sanctum')->group(function () {
+Route::prefix('agences')->group(function () {
     Route::get('/', [AgenceController::class, 'index'])->name('agences.index');
 });
 
+Route::get('/reservations/telecharger-facture/{idReservation}', [ReservationController::class, 'telechargerFacture'])->withoutMiddleware('auth:sanctum')->name('reservations.telecharger.facture');
+Route::get('/reservations/telecharger-document-retrait/{idReservation}', [ReservationController::class, 'telechargerFactureRetrait'])->withoutMiddleware('auth:sanctum')->name('reservations.telecharger.facture.retrait');
+
 Route::prefix('voitures')->middleware('auth:sanctum')->group(function () {
     Route::get('/', [VoitureController::class, 'index'])->name('voitures.index');
+    Route::get('/{id}', [VoitureController::class, 'getVoitureById']);
     Route::get('/agence/{id}', [VoitureController::class, 'getByAgence'])->name('voitures.agence');
+    Route::put('/{id}', [VoitureController::class, 'update'])->name('voitures.update');
 });
 
 
@@ -53,6 +63,7 @@ Route::prefix('reservations')->middleware('auth:sanctum')->group(function () {
     Route::get('/annule/{id}', [ReservationController::class, 'cancel'])->name('reservations.cancel');
     Route::post('/{id}/retrait', [ReservationController::class, 'retrait'])->name('reservations.retrait');
     Route::post('/{id}/retour', [ReservationController::class, 'retour'])->name('reservations.retour');
+    Route::post('/avenant', [ReservationController::class, 'createAvenant'])->name('reservations.avenant');
 });
 
 
@@ -62,6 +73,7 @@ Route::prefix('categories')->group(function () {
 
 Route::prefix('options')->group(function () {
     Route::get('/', [OptionController::class, 'index']);
+    Route::get('/{id}', [OptionController::class, 'show']);
 });
 
 Route::prefix('garanties')->group(function () {
