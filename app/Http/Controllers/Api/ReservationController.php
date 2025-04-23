@@ -182,7 +182,7 @@ class ReservationController extends BaseController
 
             if ($reservation->client && $reservation->client->email_client) {
                 Mail::to($reservation->client->email_client)
-                    ->send(new \App\Mail\RetraitEmail($reservation, $path));
+                    ->send(new \App\Mail\RetraitMail($reservation, $path));
             }
 
         } catch (\Exception $e) {
