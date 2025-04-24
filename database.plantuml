@@ -163,4 +163,8 @@ retraits "1..1" -->  voitures : "1..*"
 voitures "0..*" -->  agences : "1..1"
 voitures "1..*" -->  categories : "1..1"
 
+agences *-- "0..*" locations : "possède"
+locations *-- "0..*" options : "comporte"
+locations *-- "0..*" avenants : "contient"
+
 @enduml
