@@ -54,4 +54,14 @@ class documents {
    updated_at: datetime
 }
 
+class facturations {
+   nom_rue_facturations: varchar
+   num_rue_facturations: varchar
+   code_postal_facturations: varchar
+   ville_facturations: varchar
+   pays_facturations: varchar
+   created_at: datetime
+   updated_at: datetime
+}
+
 @enduml
