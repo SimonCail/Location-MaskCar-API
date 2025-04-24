@@ -106,4 +106,16 @@ class users {
    updated_at: datetime
    role: varchar
 }
+
+class voitures {
+   immatriculation: varchar
+   marque: varchar
+   modele: varchar
+   kilometrage: integer
+   etat: varchar
+   image: varchar
+   prix_jour: numeric
+   created_at: datetime
+   updated_at: datetime
+}
 @enduml
