@@ -11,5 +11,19 @@ class agences {
    updated_at: datetime
 }
 
+class clients {
+   nom_client: varchar
+   prenom_client: varchar
+   tel_client: varchar
+   code_postal_client: varchar
+   ville_client: varchar
+   pays_client: varchar
+   nom_rue_client: varchar
+   num_rue_client: varchar
+   email_client: varchar
+   date_naissance_client: date
+   created_at: datetime
+   updated_at: datetime
+}
 
 @enduml
