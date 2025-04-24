@@ -47,4 +47,11 @@ class avenants {
    updated_at: datetime
 }
 
+class documents {
+   type_document: varchar
+   lien_document_pdf: varchar
+   created_at: datetime
+   updated_at: datetime
+}
+
 @enduml
