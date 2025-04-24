@@ -40,4 +40,11 @@ class avis {
    updated_at: datetime
 }
 
+class avenants {
+   detail_penalite_avenant: varchar
+   montant_a_payer_avenant: numeric
+   created_at: datetime
+   updated_at: datetime
+}
+
 @enduml
