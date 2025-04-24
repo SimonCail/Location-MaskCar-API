@@ -153,7 +153,7 @@ class ReservationRepository implements ReservationRepositoryInterface
      * @param Location $location
      * @return float
      */
-    private function calculerPrixTotal(Location $location): float
+    public function calculerPrixTotal(Location $location): float
     {
         $dateDebut = \Carbon\Carbon::parse($location->debut_location);
         $dateFin = \Carbon\Carbon::parse($location->fin_location);
@@ -183,6 +183,26 @@ class ReservationRepository implements ReservationRepositoryInterface
         $location->save();
 
         return $avenant;
+    }
+
+    public function deleteReservation(int $id): void
+    {
+        try {
+            $location = Location::findOrFail($id);
+            if ($location->etat_location === 'terminée') {
+                throw new Exception('La location ne peut pas être supprimée car elle n\'est pas terminée');
+            }
+            if ($location->etat_location === 'En cours') {
+                throw new Exception('La location ne peut pas être supprimée car elle est en cours');
+            }
+            $location->delete();
+        } catch (ModelNotFoundException $e) {
+            Log::error('Location not found for deletion', ['id' => $id, 'exception' => $e->getMessage()]);
+            throw new Exception('Location non trouvée pour la suppression', 404);
+        } catch (Exception $e) {
+            Log::error('Error during location deletion', ['id' => $id, 'exception' => $e->getMessage()]);
+            throw new Exception('Erreur lors de la suppression de la location', 500);
+        }
     }
 
 }

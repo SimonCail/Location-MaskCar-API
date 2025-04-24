@@ -90,7 +90,7 @@ class Location extends Model
      */
     public function retour(): HasOne
     {
-        return $this->hasOne(Retour::class, 'retour_id');
+        return $this->hasOne(Retour::class, 'location_id');
     }
 
     /**

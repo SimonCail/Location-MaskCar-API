@@ -200,6 +200,34 @@ class ReservationController extends BaseController
     {
         try {
             $reservation = $this->reservationRepo->retourVehicule($id, $request->all());
+
+            $reservationRetour = $this->reservationRepo->getLocationById($id);
+
+            $prixTotal = $this->reservationRepo->calculerPrixTotal($reservationRetour);
+
+            $dompdf = new Dompdf();
+            $dompdf->loadHtml(view('pdf.retour', ['reservation' => $reservationRetour, 'prixTotal' => $prixTotal, 'vehicule' => $reservationRetour->voiture, 'retour' => $reservation, 'client' => $reservationRetour->client]));
+            $dompdf->setPaper('A4', 'portrait');
+            $dompdf->render();
+
+            $filename = 'retour_' . $reservationRetour->id . '_' . time() . '.pdf';
+            $path = 'retour/' . $filename;
+
+            if(!Storage::put('retour/' . $filename, $dompdf->output())) {
+                throw new \Exception('Failed to save PDF file.');
+            }
+
+            $reservationRetour->document()->create([
+                'type_document' => 'Retour',
+                'lien_document_pdf' => $path,
+                'location_id' => $reservationRetour->id,
+            ]);
+
+            if ($reservationRetour->client && $reservationRetour->client->email_client) {
+                Mail::to($reservationRetour->client->email_client)
+                    ->send(new \App\Mail\RetourMail($reservationRetour, $path));
+            }
+
         } catch (\Exception $e) {
             return $this->sendError('Vehicle return failed', ['error' => $e->getMessage()], 500);
         }
@@ -246,6 +274,31 @@ class ReservationController extends BaseController
         return Storage::download($chemin);
     }
 
+    #[NoReturn] public function telechargerFactureRetour($idReservation): \Symfony\Component\HttpFoundation\StreamedResponse|JsonResponse
+    {
+        $document = Document::where('location_id', $idReservation)
+            ->where('type_document', 'Retour')
+            ->first();
+
+        if (!$document) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Document non trouvé pour cette réservation.'
+            ], 404);
+        }
+
+        $chemin = $document->lien_document_pdf;
+
+        if (!Storage::exists($chemin)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Fichier non trouvé sur le serveur.'
+            ], 404);
+        }
+
+        return Storage::download($chemin);
+    }
+
     #[NoReturn] public function telechargerFactureRetrait($idReservation): \Symfony\Component\HttpFoundation\StreamedResponse|JsonResponse
     {
         $document = Document::where('location_id', $idReservation)
@@ -270,4 +323,17 @@ class ReservationController extends BaseController
 
         return Storage::download($chemin);
     }
+
+    public function deleteReservation(int $id): JsonResponse
+    {
+        try {
+            $this->reservationRepo->deleteReservation($id);
+        } catch (\Exception $e) {
+            return $this->sendError('Reservation not deleted', ['error' => $e->getMessage()], 500);
+        }
+
+        return $this->sendResponse([], 'Reservation deleted successfully');
+    }
+
+
 }

@@ -44,11 +44,14 @@ Route::prefix('agences')->group(function () {
 Route::get('/reservations/telecharger-facture/{idReservation}', [ReservationController::class, 'telechargerFacture'])->withoutMiddleware('auth:sanctum')->name('reservations.telecharger.facture');
 Route::get('/reservations/telecharger-document-retrait/{idReservation}', [ReservationController::class, 'telechargerFactureRetrait'])->withoutMiddleware('auth:sanctum')->name('reservations.telecharger.facture.retrait');
 
+Route::get('/reservations/telecharger-facture-retour/{idReservation}', [ReservationController::class, 'telechargerFactureRetour'])->withoutMiddleware('auth:sanctum')->name('reservations.telecharger.facture.retour');
+
 Route::prefix('voitures')->middleware('auth:sanctum')->group(function () {
     Route::get('/', [VoitureController::class, 'index'])->name('voitures.index');
     Route::get('/{id}', [VoitureController::class, 'getVoitureById']);
     Route::get('/agence/{id}', [VoitureController::class, 'getByAgence'])->name('voitures.agence');
     Route::put('/{id}', [VoitureController::class, 'update'])->name('voitures.update');
+    Route::get('/marque/{marque}', [VoitureController::class, 'getVoituresByMarque'])->name('voitures.marque');
 });
 
 
@@ -64,6 +67,7 @@ Route::prefix('reservations')->middleware('auth:sanctum')->group(function () {
     Route::post('/{id}/retrait', [ReservationController::class, 'retrait'])->name('reservations.retrait');
     Route::post('/{id}/retour', [ReservationController::class, 'retour'])->name('reservations.retour');
     Route::post('/avenant', [ReservationController::class, 'createAvenant'])->name('reservations.avenant');
+    Route::delete('/{id}', [ReservationController::class, 'deleteReservation'])->name('reservations.delete');
 });
 
 

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
-            $table->enum('type_categorie' , ['citadine', 'berline', 'suv', 'monospace', 'utilitaire', 'coupé', 'cabriolet', 'break', 'pick-up']);
+            $table->enum('type_categorie' , ['Citadine', 'Berline', 'SUV', 'Monospace', 'Utilitaire', 'Coupé', 'Cabriolet', 'Break', 'Pick-up']);
             $table->string('description');
             $table->timestamps();
         });

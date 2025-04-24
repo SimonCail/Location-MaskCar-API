@@ -9,6 +9,7 @@ use App\Http\Resources\PersonneResource;
 use App\Http\Resources\UserResource;
 use App\Models\Client;
 use App\Models\User;
+use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -30,7 +31,7 @@ class AuthController extends BaseController
             $email = $validatedData['email_client'];
 
             if (User::where('email', $email)->exists()) {
-                throw new \Exception('L\'adresse mail est déjà utilisée');
+                throw new Exception('L\'adresse mail est déjà utilisée');
             }
 
             $user = User::create([
