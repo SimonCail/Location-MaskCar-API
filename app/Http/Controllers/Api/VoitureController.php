@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\VoitureResource;
 use App\Models\Voiture;
 
-class VoitureController extends Controller
+class VoitureController extends BaseController
 {
     public function index()
     {
@@ -46,5 +46,17 @@ class VoitureController extends Controller
             'voiture' => new VoitureResource($voiture),
         ]);
     }
-
+    public function getVoituresByMarque($marque)
+    {
+        try {
+            $voitures=Voiture::where('marque', $marque)->get();
+            $success= VoitureResource::collection($voitures);
+            return $this->sendResponse($success, 'Voitures retrieved successfully');
+        }catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return $this->sendError('Voiture not found', [], 404);
+        }
+        catch (\Exception $e) {
+            return $this->sendError('Something went wrong! Process not completed', [], 500);
+        }
+    }
 }
