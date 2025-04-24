@@ -26,4 +26,12 @@ class clients {
    updated_at: datetime
 }
 
+class categories {
+   type_categorie: varchar
+   description: varchar
+   created_at: datetime
+   updated_at: datetime
+}
+
+
 @enduml
