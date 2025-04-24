@@ -64,4 +64,10 @@ class facturations {
    updated_at: datetime
 }
 
+class garanties {
+   montant_garantie: numeric
+   created_at: datetime
+   updated_at: datetime
+}
+
 @enduml
