@@ -324,5 +324,16 @@ class ReservationController extends BaseController
         return Storage::download($chemin);
     }
 
+    public function deleteReservation(int $id): JsonResponse
+    {
+        try {
+            $this->reservationRepo->deleteReservation($id);
+        } catch (\Exception $e) {
+            return $this->sendError('Reservation not deleted', ['error' => $e->getMessage()], 500);
+        }
+
+        return $this->sendResponse([], 'Reservation deleted successfully');
+    }
+
 
 }
