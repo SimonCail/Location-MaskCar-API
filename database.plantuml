@@ -141,5 +141,26 @@ class retours {
    updated_at: datetime
 }
 
+avis "0..*" -->  agences : "1..*"
+avis "0..*"  -->  clients : "1..*"
+clients "1..1" -->  users : "1..1"
+documents "1..*" --> "1..1" locations
+facturations "1..1" -->  clients : "1..*"
+locations "1..1" -->  agences  : "1..*"
+locations "0..1"  -->  avenants : "0..*"
+locations "1..1" -->  categories : "1..*"
+locations "1..1" -->  clients : "1..*"
+locations "0..1" -->  garanties : "1..1"
+locations "1..1" -->  retours  : "1..*"
+locations "1..1" -->  retraits : "1..*"
+locations "1..1" -->  voitures  : "1..*"
+locations "0..*"  -->  options  : "0..*"
+permis "1..1" -->  clients : "1..*"
+retours "1..*" -->  clients : "1..1"
+retours "1..1" -->  voitures : "1..*"
+retraits "0..*" -->  clients : "1..1"
+retraits "1..1" -->  voitures : "1..*"
+voitures "0..*" -->  agences : "1..1"
+voitures "1..*" -->  categories : "1..1"
 
 @enduml
