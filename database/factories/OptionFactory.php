@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class OptionFactory extends Factory
 {
+
+    private static int $index = 0;
     /**
      * Define the model's default state.
      *
@@ -19,7 +21,11 @@ class OptionFactory extends Factory
         $options = ['GPS', 'Climatisation', 'Sièges chauffants', 'Bluetooth', 'Caméra de recul', 'Toit ouvrant' , 'Régulateur de vitesse', 'Système audio premium', 'Volant chauffant', 'Détecteur de pluie', 'Aide au stationnement', 'Système de navigation', 'Accoudoir central', 'Phares à LED', 'Jantes en alliage léger'];
 
         return [
-            'nom_option' => fake()->randomElement($options),
+            'nom_option' => function () use ($options) {
+                $value = $options[self::$index];
+                self::$index = (self::$index + 1) % count($options); // Increment and reset index
+                return $value;
+            },
             'montant_option' => fake()->randomFloat(2, 5, 200),
         ];
     }
