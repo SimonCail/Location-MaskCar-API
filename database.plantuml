@@ -95,5 +95,15 @@ class permis {
    updated_at: datetime
 }
 
-
+class users {
+   nom: varchar
+   prenom: varchar
+   email: varchar
+   email_verified_at: datetime
+   password: varchar
+   remember_token: varchar
+   created_at: datetime
+   updated_at: datetime
+   role: varchar
+}
 @enduml
