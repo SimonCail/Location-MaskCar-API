@@ -1,0 +1,15 @@
+@startuml
+
+class agences {
+   nom_agence: varchar
+   code_postal_agence: varchar
+   nom_rue_agence: varchar
+   num_rue_agence: varchar
+   ville_agence: varchar
+   note: varchar
+   created_at: datetime
+   updated_at: datetime
+}
+
+
+@enduml
