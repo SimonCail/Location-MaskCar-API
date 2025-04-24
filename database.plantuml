@@ -80,6 +80,11 @@ class locations {
    updated_at: datetime
 }
 
-
+class options {
+   nom_option: varchar
+   montant_option: numeric
+   created_at: datetime
+   updated_at: datetime
+}
 
 @enduml
