@@ -129,4 +129,17 @@ class retraits {
    created_at: datetime
    updated_at: datetime
 }
+
+class retours {
+   date_retour: date
+   kilometrage: integer
+   niveau_essence: varchar
+   etat_exterieur: varchar
+   etat_interieur: varchar
+   commentaire: varchar
+   created_at: datetime
+   updated_at: datetime
+}
+
+
 @enduml
