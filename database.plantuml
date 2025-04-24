@@ -118,4 +118,15 @@ class voitures {
    created_at: datetime
    updated_at: datetime
 }
+
+class retraits {
+   date_retrait: date
+   kilometrage: integer
+   niveau_essence: varchar
+   etat_exterieur: varchar
+   etat_interieur: varchar
+   commentaire: varchar
+   created_at: datetime
+   updated_at: datetime
+}
 @enduml
