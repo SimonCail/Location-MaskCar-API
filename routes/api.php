@@ -51,6 +51,7 @@ Route::prefix('voitures')->middleware('auth:sanctum')->group(function () {
     Route::get('/{id}', [VoitureController::class, 'getVoitureById']);
     Route::get('/agence/{id}', [VoitureController::class, 'getByAgence'])->name('voitures.agence');
     Route::put('/{id}', [VoitureController::class, 'update'])->name('voitures.update');
+    Route::get('/marque/{marque}', [VoitureController::class, 'getVoituresByMarque'])->name('voitures.marque');
 });
 
 
@@ -66,6 +67,7 @@ Route::prefix('reservations')->middleware('auth:sanctum')->group(function () {
     Route::post('/{id}/retrait', [ReservationController::class, 'retrait'])->name('reservations.retrait');
     Route::post('/{id}/retour', [ReservationController::class, 'retour'])->name('reservations.retour');
     Route::post('/avenant', [ReservationController::class, 'createAvenant'])->name('reservations.avenant');
+    Route::delete('/{id}', [ReservationController::class, 'deleteReservation'])->name('reservations.delete');
 });
 
 
