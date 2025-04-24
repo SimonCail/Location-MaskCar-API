@@ -87,4 +87,13 @@ class options {
    updated_at: datetime
 }
 
+class permis {
+   num_permis_client: varchar
+   date_permis_client: date
+   pays_permis_client: varchar
+   created_at: datetime
+   updated_at: datetime
+}
+
+
 @enduml
