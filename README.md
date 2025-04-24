@@ -45,6 +45,20 @@ mailpit
 php artisan serve
 ```
 
+## Autre méthode de lancement
+
+### Vous pouvez lancer l'application avec docker en mode développement
+```bash
+docker build -t laravel-dev --target=dev .
+docker run -p 8000:8000 -p 8025:8025 laravel-dev
+```
+
+### Vous pouvez également lancer l'application avec docker en mode production
+```bash
+docker build -t laravel-prod --target=prod .
+docker run -p 8082:80 laravel-prod
+```
+
 ## 🧾 Répartition des tâches 
 
 | Tâche                               | Responsable(s)                                                       |
