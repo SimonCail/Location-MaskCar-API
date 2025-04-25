@@ -67,7 +67,7 @@
     <p><strong>Kilométrage au retour :</strong> {{ $retour->kilometrage }} km</p>
     <p><strong>Niveau de carburant :</strong> {{ $retour->niveau_essence }}</p>
     <p><strong>État général :</strong> {{ $vehicule->etat }}</p>
-    @if($retour->commentaire)
+    @if ($retour->commentaire)
         <p><strong>Remarques :</strong> {{ $retour->commentaire }}</p>
     @endif
 </div>
