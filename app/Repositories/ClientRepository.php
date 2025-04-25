@@ -5,9 +5,9 @@ namespace App\Repositories;
 use App\Models\Client;
 use App\Models\Facturation;
 use App\Models\Permis;
+use Exception;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
-use PHPUnit\Exception;
 
 class ClientRepository implements ClientRepositoryInterface
 {
@@ -50,7 +50,7 @@ class ClientRepository implements ClientRepositoryInterface
         try {
             return Client::findOrFail($id);
         } catch (ModelNotFoundException $e) {
-            throw new \Exception('Client not found', 404);
+            throw new Exception('Client not found', 404);
         }
     }
 
@@ -59,13 +59,16 @@ class ClientRepository implements ClientRepositoryInterface
         return Client::create($data);
     }
 
+    /**
+     * @throws \Exception
+     */
     public function addConducteur(int $clientId, array $data): void
     {
         try {
             $client = $this->getClientById($clientId);
 
             if (!$client) {
-                throw new \Exception('Client non trouvé', 404);
+                throw new Exception('Client non trouvé', 404);
             }
 
             $client->permis()->create([
@@ -76,8 +79,8 @@ class ClientRepository implements ClientRepositoryInterface
                 'client_id' => $client->id,
             ]);
 
-        } catch (\Exception $e) {
-            throw new \Exception('Erreur lors de la création du conducteur: ' . $e->getMessage(), 500);
+        } catch (Exception $e) {
+            throw new Exception('Erreur lors de la création du conducteur: ' . $e->getMessage(), 500);
         }
     }
 
@@ -87,7 +90,7 @@ class ClientRepository implements ClientRepositoryInterface
             $client = $this->getClientById($clientId);
 
             if (!$client) {
-                throw new \Exception('Client non trouvé', 404);
+                throw new Exception('Client non trouvé', 404);
             }
 
             $client->facturations()->create([
@@ -99,8 +102,8 @@ class ClientRepository implements ClientRepositoryInterface
                 'client_id' => $client->id,
             ]);
 
-        } catch (\Exception $e) {
-            throw new \Exception('Erreur lors de la création de la facturation: ' . $e->getMessage(), 500);
+        } catch (Exception $e) {
+            throw new Exception('Erreur lors de la création de la facturation: ' . $e->getMessage(), 500);
         }
     }
 
@@ -111,9 +114,9 @@ class ClientRepository implements ClientRepositoryInterface
             $client->update($data);
             return $client;
         } catch (ModelNotFoundException $e) {
-            throw new \Exception('Client not found', 404);
-        } catch (\Exception $e) {
-            throw new \Exception('Error updating client', 500);
+            throw new Exception('Client not found', 404);
+        } catch (Exception $e) {
+            throw new Exception('Error updating client', 500);
         }
     }
 
@@ -123,13 +126,13 @@ class ClientRepository implements ClientRepositoryInterface
             $client = $this->getClientById($conducteurId);
 
             if (!$client) {
-                throw new \Exception('Client non trouvé', 404);
+                throw new Exception('Client non trouvé', 404);
             }
 
             $permis = $client->permis()->latest()->first();
 
             if (!$permis) {
-                throw new \Exception('Permis de conducteur non trouvé', 404);
+                throw new Exception('Permis de conducteur non trouvé', 404);
             }
 
             $permis->update([
@@ -139,9 +142,9 @@ class ClientRepository implements ClientRepositoryInterface
                 'date_naissance_client' => $data['date_naissance_client'] ?? $permis->date_naissance_client,
             ]);
         } catch (ModelNotFoundException $e) {
-            throw new \Exception('Permis de conducteur non trouvé', 404);
-        } catch (\Exception $e) {
-            throw new \Exception('Erreur lors de la mise à jour du permis: ' . $e->getMessage(), 500);
+            throw new Exception('Permis de conducteur non trouvé', 404);
+        } catch (Exception $e) {
+            throw new Exception('Erreur lors de la mise à jour du permis: ' . $e->getMessage(), 500);
         }
     }
 
@@ -151,13 +154,13 @@ class ClientRepository implements ClientRepositoryInterface
             $client = $this->getClientById($facturationId);
 
             if (!$client) {
-                throw new \Exception('Client non trouvé', 404);
+                throw new Exception('Client non trouvé', 404);
             }
 
             $facture = $client->facturations()->latest()->first();
 
             if (!$facture) {
-                throw new \Exception('Facturation non trouvée', 404);
+                throw new Exception('Facturation non trouvée', 404);
             }
 
             $facture->update([
@@ -168,9 +171,9 @@ class ClientRepository implements ClientRepositoryInterface
                 'num_rue_facturations' => $data['num_rue_client'] ?? $facture->num_rue_facture,
             ]);
         } catch (ModelNotFoundException $e) {
-            throw new \Exception('Facturation not found', 404);
-        } catch (\Exception $e) {
-            throw new \Exception('Error updating facturation: ' . $e->getMessage(), 500);
+            throw new Exception('Facturation not found', 404);
+        } catch (Exception $e) {
+            throw new Exception('Error updating facturation: ' . $e->getMessage(), 500);
         }
     }
 
@@ -186,14 +189,14 @@ class ClientRepository implements ClientRepositoryInterface
             $client = $this->getClientById($id);
 
             if (!$client) {
-                throw new \Exception('Client non trouvé', 404);
+                throw new Exception('Client non trouvé', 404);
             }
 
             return $client->facturations()->latest()->first();
         } catch (ModelNotFoundException $e) {
-            throw new \Exception('Facturation not found', 404);
-        } catch (\Exception $e) {
-            throw new \Exception('Error retrieving facturation: ' . $e->getMessage(), 500);
+            throw new Exception('Facturation not found', 404);
+        } catch (Exception $e) {
+            throw new Exception('Error retrieving facturation: ' . $e->getMessage(), 500);
         }
     }
 
@@ -208,9 +211,9 @@ class ClientRepository implements ClientRepositoryInterface
         try {
             return Client::where('user_id', $id)->firstOrFail();
         } catch (ModelNotFoundException $e) {
-            throw new \Exception('Client not found', 404);
+            throw new Exception('Client not found', 404);
         } catch (\Exception $e) {
-            throw new \Exception('Error retrieving client: ' . $e->getMessage(), 500);
+            throw new Exception('Error retrieving client: ' . $e->getMessage(), 500);
         }
     }
 
@@ -225,14 +228,14 @@ class ClientRepository implements ClientRepositoryInterface
             $client = $this->getClientById($id);
 
             if (!$client) {
-                throw new \Exception('Client non trouvé', 404);
+                throw new Exception('Client non trouvé', 404);
             }
 
             return $client->permis()->latest()->first();
         } catch (ModelNotFoundException $e) {
-            throw new \Exception('Permis not found', 404);
+            throw new Exception('Permis not found', 404);
         } catch (\Exception $e) {
-            throw new \Exception('Error retrieving Permis: ' . $e->getMessage(), 500);
+            throw new Exception('Error retrieving Permis: ' . $e->getMessage(), 500);
         }
     }
 }
