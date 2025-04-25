@@ -10,11 +10,15 @@ use App\Http\Resources\AvenantResource;
 use App\Http\Resources\ReservationResource;
 use App\Http\Resources\RetourResource;
 use App\Http\Resources\RetraitResource;
+use App\Mail\ReservationMail;
+use App\Mail\RetourMail;
+use App\Mail\RetraitMail;
 use App\Models\Avenant;
 use App\Models\Document;
 use App\Models\Retrait;
 use App\Repositories\ReservationRepositoryInterface;
 use Dompdf\Dompdf;
+use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -57,7 +61,7 @@ class ReservationController extends BaseController
             $path = 'factures/' . $filename;
 
             if(!Storage::put('factures/' . $filename, $dompdf->output())) {
-                throw new \Exception('Failed to save PDF file.');
+                throw new Exception('Failed to save PDF file.');
             }
 
             $reservation->document()->create([
@@ -68,10 +72,10 @@ class ReservationController extends BaseController
 
             if ($reservation->client && $reservation->client->email_client) {
                 Mail::to($reservation->client->email_client)
-                    ->send(new \App\Mail\ReservationMail($reservation, $path));
+                    ->send(new ReservationMail($reservation, $path));
             }
 
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return $this->sendError('Reservation not created', ['error' => $e->getMessage() ], 500);
         }
         $success = ['reservation' => new ReservationResource($reservation)];
@@ -85,7 +89,7 @@ class ReservationController extends BaseController
     {
         try {
             $reservation = $this->reservationRepo->getLocationById($id);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return $this->sendError($e->getMessage(), [], $e->getCode() ?: 404);
         }
 
@@ -100,7 +104,7 @@ class ReservationController extends BaseController
     {
         try {
             $reservation = $this->reservationRepo->updateLocation($id, $request->all());
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return $this->sendError('Reservation not updated', ['error' => $e->getMessage()], 500);
         }
 
@@ -115,7 +119,7 @@ class ReservationController extends BaseController
     {
         try {
             $this->reservationRepo->cancelLocation($id);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return $this->sendError('Reservation not canceled', ['error' => $e->getMessage()], 500);
         }
 
@@ -171,7 +175,7 @@ class ReservationController extends BaseController
             $path = 'retraits/' . $filename;
 
             if(!Storage::put('retraits/' . $filename, $dompdf->output())) {
-                throw new \Exception('Failed to save PDF file.');
+                throw new Exception('Failed to save PDF file.');
             }
 
             $reservation->document()->create([
@@ -182,10 +186,10 @@ class ReservationController extends BaseController
 
             if ($reservation->client && $reservation->client->email_client) {
                 Mail::to($reservation->client->email_client)
-                    ->send(new \App\Mail\RetraitMail($reservation, $path));
+                    ->send(new RetraitMail($reservation, $path));
             }
 
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return $this->sendError('Vehicle withdrawal failed', ['error' => $e->getMessage()], 500);
         }
 
@@ -214,7 +218,7 @@ class ReservationController extends BaseController
             $path = 'retour/' . $filename;
 
             if(!Storage::put('retour/' . $filename, $dompdf->output())) {
-                throw new \Exception('Failed to save PDF file.');
+                throw new Exception('Failed to save PDF file.');
             }
 
             $reservationRetour->document()->create([
@@ -225,10 +229,10 @@ class ReservationController extends BaseController
 
             if ($reservationRetour->client && $reservationRetour->client->email_client) {
                 Mail::to($reservationRetour->client->email_client)
-                    ->send(new \App\Mail\RetourMail($reservationRetour, $path));
+                    ->send(new RetourMail($reservationRetour, $path));
             }
 
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return $this->sendError('Vehicle return failed', ['error' => $e->getMessage()], 500);
         }
 
@@ -241,7 +245,7 @@ class ReservationController extends BaseController
         try {
             $avenant = $this->reservationRepo->createAvenant($request->all());
 
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return $this->sendError('Avenant not created', ['error' => $e->getMessage()], 500);
         }
 
@@ -328,7 +332,7 @@ class ReservationController extends BaseController
     {
         try {
             $this->reservationRepo->deleteReservation($id);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return $this->sendError('Reservation not deleted', ['error' => $e->getMessage()], 500);
         }
 
