@@ -98,5 +98,7 @@ Ce projet nous a permis de renforcer nos compétences en Laravel et en gestion d
 
 ## Diagramme de classe
 
+![Image du diagramme de classe](database.png)
+
 
 
