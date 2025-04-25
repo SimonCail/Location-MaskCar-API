@@ -1,4 +1,4 @@
-### Comment faire pour lancer l'application
+## 🚀 Comment faire pour lancer l'application
 
 1. Installer les dépendances avec `composer install`
 ```bash
@@ -10,14 +10,19 @@ composer install
 cp .env.example .env
 ```
 
-3. Generer la clé d'application
+3. Générer la clé d'application
 ```bash
 php artisan key:generate
 ```
 
-4. Créer les tables 
+4. Créer les tables
+- La première fois :
 ```bash
 php artisan migrate
+```
+- Sinon :
+```bash
+php artisan migrate:fresh
 ```
 
 5. Ajouter des données de test
@@ -25,7 +30,7 @@ php artisan migrate
 php artisan db:seed
 ```
 
-6. Ajouter dompdf pour le traitement des fichiers
+6. Ajouter la librairie dompdf pour le traitement des fichiers
 ```bash
 composer require dompdf/dompdf
 ```
@@ -33,7 +38,7 @@ composer require dompdf/dompdf
 7. Installer duster pour le linting
 ```bash
 composer require tightenco/duster --dev
-  
+```  
 
 8. Lancer mailpit
 ```bash
@@ -45,7 +50,7 @@ mailpit
 php artisan serve
 ```
 
-## Autre méthode de lancement
+## 🛠️ Autre méthode de lancement
 
 ### Vous pouvez lancer l'application avec docker en mode développement
 ```bash
@@ -56,47 +61,46 @@ docker run -p 8000:8000 -p 8025:8025 laravel-dev
 ### Vous pouvez également lancer l'application avec docker en mode production
 ```bash
 docker build -t laravel-prod --target=prod .
-docker run -p 8082:80 laravel-prod
+docker run -p 8000:80 laravel-prod
 ```
 
-## 🧾 Répartition des tâches 
+## 🧾 Répartition des tâches
 
-| Tâche                               | Responsable(s)                                                       |
+| Tâches                              | Responsable(s)                                                       |
 |-------------------------------------|----------------------------------------------------------------------|
 | Configuration des migrations        | Morel Mathias                                                        |
 | Création des seeders                | Cornet Benjamin / Caillieret Simon                                   |
 | Création des factories              | Morel Mathias                                                        |
-| Creation des resources              | Morel Mathias                                                        |
+| Création des ressources             | Morel Mathias                                                        |
 | Gestion des relations entre modèles | Dalmasso Mathéo / Cornet Benjamin                                    |
 | Développement des contrôleurs       | Dalmasso Mathéo / Cornet Benjamin / Morel Mathias / Caillieret Simon |
 | Gestion des mails / pdf             | Cornet Benjamin                                                      |
-| Creation des requests               | Cornet Benjamin                                                      |
-| Creation des models                 | Cornet Benjamin / Dalmasso Mathéo                                    |
+| Création des requests               | Cornet Benjamin                                                      |
+| Création des modèles                | Cornet Benjamin / Dalmasso Mathéo                                    |
 | Mise en place des rôles             | Cornet Benjamin                                                      |
-| Creation des repository             | Cornet Benjamin / Morel Mathias                                      |
-| Creation des routes                 | Cornet Benjamin / Morel Mathias / Dalmasso Mathéo                    |
-| Creation du readme                  | Morel Mathias                                                        |
-| Creation de test API (insomnia)     | Morel Mathias / Cornet Benjamin / Dalmasso Mathéo                    |
-| Creation de l'enumeration           | Cornet Benjamin                                                      |
+| Création des repository             | Cornet Benjamin / Morel Mathias                                      |
+| Création des routes                 | Cornet Benjamin / Morel Mathias / Dalmasso Mathéo / Caillieret Simon |
+| Création du readme                  | Morel Mathias / Dalmasso Mathéo                                      |
+| Création de test API (insomnia)     | Morel Mathias / Cornet Benjamin / Dalmasso Mathéo                    |
+| Création de l'énumeration           | Cornet Benjamin                                                      |
 
 ## 🧠 Auto-évaluation du groupe
 
 Dans l’ensemble, nous sommes satisfaits du travail accompli sur ce projet d’API Laravel. La répartition des tâches a été équilibrée, chaque membre a participé activement à la construction de l’application. Nous avons respecté les conventions du framework Laravel, en utilisant des patterns reconnus comme le Repository, et en exploitant des outils comme DomPDF pour la génération de PDF ou Mailpit pour les tests d’envoi d’emails.
 
-### ✅ Points positifs :
-- Bonne communication au sein de l’équipe
-- Utilisation rigoureuse de Gitlab pour le versioning
-- Application fonctionnelle
-- Tests API réalisés avec Insomnia
+## ✅ Points positifs :
+- Bonne communication au sein de l’équipe.
+- Utilisation rigoureuse de Gitlab pour le versioning.
+- Application fonctionnelle.
+- Tests API réalisés avec Insomnia.
 
-### ❌ Points à améliorer :
-- Méthode mal organisée 
-- On a du rajouter des fonctionnalités pendant le développement de notre application angular
+## ❌ Points à améliorer :
+- Nous aurions pu mieux organiser nos fichiers, certaines méthodes auraient pu être placées dans des fichiers séparés.
+- Des méthodes ont dû être modifiées ou ajoutées lors du développement du client Angular.
+  Nous aurions pu anticiper ces besoins dès le développement de l’API.
 
-### 📝 Bilan :
-Ce projet nous a permis de renforcer nos compétences en Laravel et en gestion de projet. Nous avons mis en pratique nos connaissances apprises en cours lors des resources **Complément Web** et **Développement Web**. Nous avons également appris à travailler en équipe, à gérer les conflits.
+## 📝 Bilan :
+Ce projet nous a permis de renforcer nos compétences en Laravel et en gestion de projet. Nous avons mis en pratique nos connaissances acquises en cours lors des ressources Complément Web et Développement Web. Nous avons également appris à travailler en équipe et à gérer les conflits.
 
-## Diagramme de classe
-
-
-
+## 📊 Diagramme de classe
+![Image du diagramme de classe](database.png)
