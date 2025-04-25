@@ -40,6 +40,11 @@ composer require dompdf/dompdf
 composer require tightenco/duster --dev
 ```  
 
+Pour lancer le linting voici la commande : 
+```bash
+./vendor/bin/duster lint
+```
+
 8. Lancer mailpit
 ```bash
 mailpit
