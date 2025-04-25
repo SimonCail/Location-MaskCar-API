@@ -9,6 +9,7 @@ use App\Models\Location;
 use App\Models\Retour;
 use App\Models\Retrait;
 use App\Models\Voiture;
+use Carbon\Carbon;
 use Exception;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Collection;
@@ -155,8 +156,8 @@ class ReservationRepository implements ReservationRepositoryInterface
      */
     public function calculerPrixTotal(Location $location): float
     {
-        $dateDebut = \Carbon\Carbon::parse($location->debut_location);
-        $dateFin = \Carbon\Carbon::parse($location->fin_location);
+        $dateDebut = Carbon::parse($location->debut_location);
+        $dateFin = Carbon::parse($location->fin_location);
 
         $nombreJours = max(1, $dateDebut->diffInDays($dateFin));
 
