@@ -109,3 +109,67 @@ Ce projet nous a permis de renforcer nos compétences en Laravel et en gestion d
 
 ## 📊 Diagramme de classe
 ![Image du diagramme de classe](database.png)
+
+## Dictionnaire de données
+
+| Code  | Type | Contrainte   | Description |
+|-------|-----------|-------|-----------------|
+| idPermis       |  int          |  not null     | Identifiant du permis                |
+| date_permis_client      | date          |  not null     |  Date de l'obtention du permis               |
+| pays_permis_client      |  varchar          |    not null   |  Pays de l'obtention du permis              |
+|       |           |       |                 |
+|  idFacturation     |  int          | not null       | Identifiant de la facturation                |
+| nom_rue_facturation       |  varchar         | not null      | Nom de la rue de la facturation                |
+| num_rue_facturation       |  varchar         | not null      | Numero de la rue de la facturation                |
+| code_postal_facturation       |  varchar         | not null      | Code postal de la facturation                |
+| ville_facturation       |  varchar         | not null      | Ville de la facturation                |
+| pays_facturation       |  varchar         | not null      | Pays de la facturation                |
+|       |           |       |                 |
+| idClient      |  int         |  not null     |  Identifiant du client               |
+| nom_client      |  varchar         |  not null     |  Nom du client               |
+|  prenom_client      |  varchar         |  not null     |  Prenom du client               |
+|   tel_client      |  varchar         |  not null     |  Telephone du client               |
+|    nom_client      |  varchar         |  not null     |  Nom du client               |
+| code_postal_client      |  varchar         |  not null     |  Code postal du client               |
+| ville_client      |  varchar         |  not null     |  Ville du client               |
+| pays_client      |  varchar         |  not null     |  Pays du client               |
+| nom_rue_client      |  varchar         |  not null     |  Nom rue du client               |
+| num_rue_client      |  varchar         |  not null     |  Numero de la rue du client               |
+| email_client      |  varchar         |  not null     |  Email du client               |
+| date_naissance_client      |  date         |  not null     |  Date de naissance du client               |
+|       |           |       |                 |
+|  idUser     |  int         | not null      |   Identifiant du user              |
+|  nom     |  varchar         | not null      |   Nom du user              |
+|  prenom     |  varchar         | not null      |   Prenom du user              |
+|  email     |  varchar         | not null      |   Email du  user              |
+|  email_verified_at     |  datetime         | not null      |   Verification du mail du user              |
+|  password     |  varchar         | not null      |   Password du user              |
+|  remember_token     |  varchar         | not null      |   Remember du token du user              |
+|  role     |  varchar         | not null      |   Role du user              |
+|       |           |       |                 |
+| idRetour      |  int         | not null      | Identifiant du retour                |
+| date_retour      |  date         | not null      | Date du retour                |
+| kilometrage      |  int         | not null      | Kilometrage de la voiture                |
+| niveau_essence      |  varchar         | not null      | Niveau d'essence de la voiture                |
+| etat_exterieur      |  varchar         | not null      | Etat exterieur de la voiture              |
+| etat_interieur      |  varchar         | not null      | Etat interieur de la voiture                |
+| commentaire      |  varchar         | not null      | Commentaire sur la voiture                |
+|       |           |       |                 |
+| idRetrait      |  int         | not null      | Identifiant du retrait                |
+| date_retrait      |  date         | not null      | Date du retrait               |
+| kilometrage      |  int         | not null      | Kilometrage de la voiture                |
+| niveau_essence      |  varchar         | not null      | Niveau d'essence de la voiture                |
+| etat_exterieur      |  varchar         | not null      | Etat exterieur de la voiture              |
+| etat_interieur      |  varchar         | not null      | Etat interieur de la voiture                |
+| commentaire      |  varchar         | not null      | Commentaire sur la voiture                |
+|       |           |       |                 |
+| idAvis      |   int        |  not null     |   Identifiant de l'avis              |
+| contenu      |    varchar       |   not null    |  Contenu de l'avis                |
+| note      |   int        |  note null + 0 < note < 5     |  Note de l'agence               |
+|   |        |       |                |
+| idGarantie      |   int        |  note null   |  Identifiant de la garantie               |
+| montant_garantie      |   float        |  note null   |  Montant de la garantie              |
+|       |           |     |                 |
+| idCategorie      |   int        |  note null   |  Identifiant de la catégorie             |
+| description      |   varchar        |  note null   |  Description de la catégorie             |
+
