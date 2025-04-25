@@ -30,9 +30,10 @@ php artisan migrate:fresh
 php artisan db:seed
 ```
 
-6. Ajouter la librairie dompdf pour le traitement des fichiers
+6. Ajouter la librairie dompdf pour le traitement des fichiers et la librairie scramble pour la documentation des routes en ligne accessible à l'adresse http://localhost:8000/docs/api
 ```bash
 composer require dompdf/dompdf
+composer require dedoc/scramble
 ```
 
 7. Installer duster pour le linting
